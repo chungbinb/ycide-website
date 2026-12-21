@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.47",
+      "name": "开发测试包 · v0.0.5-beta.47 · 2278b5f",
+      "version": "v0.0.5-beta.47",
+      "date": "2026-12-21",
+      "publishedAt": "2026-12-21T11:38:45Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.47",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.47(2026-12-21)\n\n---\n\n### 第三方支持库 SDK v1\n\n- 自研 Windows x64 编译器支持按 ABI v1 接入第三方命令、对象、常量和窗口控件。提供 C++ 示例、打包脚本和 ycc0 独立验包命令。\n- 安装、启动扫描、手动加载和编译时校验清单、DLL 架构、导出函数及文件哈希。校验失败会阻止使用并显示原因。\n- 旧版第三方支持库需要按新协议重新打包。当前第三方控件事件支持“被单击”。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.47.7z",
+          "size": 217896569,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.47/ycIDE-win-unpacked-v0.0.5-beta.47.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.46",
       "name": "开发测试包 · v0.0.5-beta.46 · e81623c",
       "version": "v0.0.5-beta.46",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.28.7z",
           "size": 97880981,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.28/ycIDE-win-unpacked-v0.0.5-beta.28.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.27",
-      "name": "开发测试包 · v0.0.5-beta.27 · cb8cae2",
-      "version": "v0.0.5-beta.27",
-      "date": "2026-09-04",
-      "publishedAt": "2026-09-04T03:39:34Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.27",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.27(2026-09-04)\n\n---\n\n### 新增功能\n\n- [新增] **选择列表框的列表项编辑**：可视化设计器会预览选择列表框中的项目；属性面板中编辑“列表项目”或“项目数值”时可打开专用对话框，逐项新增、修改、删除和排序，保存后立即同步到设计器。\n\n### 发布与测试\n\n- [变更] **开发测试包改为读取项目版本和更新说明发布**：每次发布前先在 `package.json` 与 `package-lock.json` 更新同一版本号，并在本文件补写该版本段落；GitHub Actions 会校验三者一致后，以该版本打包并将这一段说明原样写入 Release。遗漏版本号或更新说明时构建会停止，避免发布错误版本。\n\n项目已完全开源在github，欢迎大家提交PR和issue，或者加入QQ群交流讨论！\n开源地址：（当前主要是更新html版本为主，GDI版本暂时不考虑更新了）\nGDI版本：<https://github.com/chungbinb/ycIDE>\nhtml版本：<https://github.com/chungbinb/ycIDE-electron>\nQQ群：767523155（ycIDE易承语言交流群）\n\n---\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.27.7z",
-          "size": 97888341,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.27/ycIDE-win-unpacked-v0.0.5-beta.27.7z"
         }
       ]
     }

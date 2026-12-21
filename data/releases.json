@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.45",
+      "name": "开发测试包 · v0.0.5-beta.45 · 4050644",
+      "version": "v0.0.5-beta.45",
+      "date": "2026-12-21",
+      "publishedAt": "2026-12-21T05:15:16Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.45",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.45(2026-12-21)\n\n---\n\n### AI 助手\n\n- 默认模型显示为 DeepSeek V4.1 Flash 1214，沿用官方 deepseek-flash 接口，保留原有密钥和自定义模型。\n\n### 支持库与编译器\n\n- 接入高级表格、代码编辑框、办公自动化、XML、SQLite、MySQL、Java、图形和多媒体等支持库，新增示例工程及人工验收说明。\n- 65 个支持库包共接入 2999 条公开命令。应用接口、网络通讯支持库二和网络拦截支持库仍有 29 条命令未接入。外部服务、设备和旧版兼容限制详见《易语言支持库导入》。\n- 修复二维查询结果下标、同名变量、窗口句柄与文档指针的编译问题，完善设计器控件预览。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.45.7z",
+          "size": 215371591,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.45/ycIDE-win-unpacked-v0.0.5-beta.45.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.44",
       "name": "开发测试包 · v0.0.5-beta.44 · 31dad93",
       "version": "v0.0.5-beta.44",

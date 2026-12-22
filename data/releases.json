@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.51",
+      "name": "开发测试包 · v0.0.5-beta.51 · 3e5662e",
+      "version": "v0.0.5-beta.51",
+      "date": "2026-12-22",
+      "publishedAt": "2026-12-22T09:31:29Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.51",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.51(2026-12-22)\n\n---\n\n### 易语言源码导入\n\n- 按原始接口顺序还原支持库类型编号，修复隐藏类型导致的名称错位，补充易向导枚举名称解析。\n- 批量检查报告新增未解析的窗口控件类型和子程序引用，方便定位导入问题。\n\n### 自研编译器\n\n- 支持多窗口载入、模态等待、菜单和键盘事件，补充外形框、滑块条、颜色选择器和超级链接框支持。\n- 改进数组复制、删除成员、多项选择、静态局部变量及窗口限定控件名的处理。\n- 本轮检查的 516 个易语言自带工程中，生成 x64 EXE 的工程从 73 个增至 122 个。尚未逐个验证运行效果。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.51.7z",
+          "size": 218284415,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.51/ycIDE-win-unpacked-v0.0.5-beta.51.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.50",
       "name": "开发测试包 · v0.0.5-beta.50 · 3ef4d58",
       "version": "v0.0.5-beta.50",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.32.7z",
           "size": 97933705,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.32/ycIDE-win-unpacked-v0.0.5-beta.32.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.31",
-      "name": "开发测试包 · v0.0.5-beta.31 · c0595f9",
-      "version": "v0.0.5-beta.31",
-      "date": "2026-10-25",
-      "publishedAt": "2026-10-25T12:53:50Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.31",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.31(2026-10-25)\n\n---\n\n### 优化调整\n\n- [优化] **表格多选更顺手**（DLL 命令编辑器尤其明显）：此前在表格里只有拖行号才能多选，现在：\n  - 从单元格按住拖到别的行就能多选，在同一行里晃动不会误选；单元格正在编辑时，从编辑框里往上下拖出这一行也能多选。\n  - Shift+单击扩选、Ctrl+单击加选 / 取消（可以选不连续的行），Shift+↑/↓ 逐行扩选。\n  - 选区按画布上看到的行来：DLL 命令的「命令名 / 库文件名 / 对应命令名」是分开的行，点哪行、拖到哪行就亮哪行；点行号也只选那一行。\n  - 点表头选中整组：点「DLL命令名」表头选中整个命令（连同参数），点参数表头 / 局部变量表头选中全部参数 / 局部变量。\n  - 从编辑器下方空白处往上拖，从按下的位置开始选（此前会从上一次点过的单元格开始）。\n- [优化] **删除 DLL 命令更符合直觉**：选中整条命令删除时连同它的参数一起删（此前参数会被挂到上一个命令下面）；只选中了命令里的几行（如库文件名）时，删除只清空这几格，不删整条命令。\n- [优化] **单击单元格光标落在点击处**：此前点有文字的单元格，光标总在文字末尾。\n\n### 问题修复\n\n- [修复] **点进 DLL 库文件名格子再离开，引号被去掉**：只是点进去再离开，`\"user32.dll\"` 就变成 `user32.dll`、文件变成已修改；修改库文件名、对应命令名后保存也不带引号。现在都会保留引号。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.31.7z",
-          "size": 97933843,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.31/ycIDE-win-unpacked-v0.0.5-beta.31.7z"
         }
       ]
     }

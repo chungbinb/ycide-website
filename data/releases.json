@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.52",
+      "name": "开发测试包 · v0.0.5-beta.52 · 79baa89",
+      "version": "v0.0.5-beta.52",
+      "date": "2026-12-22",
+      "publishedAt": "2026-12-22T12:27:31Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.52",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.52(2026-12-22)\n\n---\n\n### 易语言源码导入\n\n- 从可丢失程序段恢复旧编号对应的控件、子程序和结构成员名称，保留变量表中的分隔标题。\n- 修复跨程序集调用、可空参数和窗口自身属性的解析。\n\n### 自研编译器和支持库\n\n- 改进跨窗口访问、控件传参、数组复制与追加、DLL 数组和文本缓冲区回写，以及数据库字段类型转换。\n- 扩展农历月历、动画框、树型框、超级列表框和 VCL 控件支持，修复插入字节集时覆盖文件尾部的问题。\n- 516 个易语言自带工程中，可生成 Windows x64 EXE 的工程从上一版本的 122 个增至 309 个。本批新增 50 个，其中 13 个已验证窗口创建和关闭，尚未逐项验证业务功能。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.52.7z",
+          "size": 218298752,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.52/ycIDE-win-unpacked-v0.0.5-beta.52.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.51",
       "name": "开发测试包 · v0.0.5-beta.51 · 3e5662e",
       "version": "v0.0.5-beta.51",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.33.7z",
           "size": 97934393,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.33/ycIDE-win-unpacked-v0.0.5-beta.33.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.32",
-      "name": "开发测试包 · v0.0.5-beta.32 · 0c4a902",
-      "version": "v0.0.5-beta.32",
-      "date": "2026-11-09",
-      "publishedAt": "2026-11-09T13:07:47Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.32",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.32(2026-11-09)\n\n---\n\n### 新增功能\n\n- [新增] **背景图与透明度**：工具 → 系统设置 →「背景与透明度」：\n  - 背景图：点「浏览…」选一张图片（png / jpg / gif / webp / bmp / svg），「清除」去掉。\n  - 填充方式：填充（裁切铺满）、适应（完整显示）、拉伸、平铺、居中。\n  - 前景透明度（20%~100%）：越低背景图越明显，100% 时不显示背景图。\n  - 整体透明度（30%~100%）：整个窗口变透明，可以透过窗口看到桌面。\n  - 拖动滑块即时生效，点「取消」恢复原样。\n\n### 优化调整\n\n- [优化] **README 更新**：补充主要功能、插件开发、开发进度与开发命令说明。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.32.7z",
-          "size": 97933705,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.32/ycIDE-win-unpacked-v0.0.5-beta.32.7z"
         }
       ]
     }

@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.54",
+      "name": "开发测试包 · v0.0.5-beta.54 · 990b68b",
+      "version": "v0.0.5-beta.54",
+      "date": "2026-12-23",
+      "publishedAt": "2026-12-23T01:52:11Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.54",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.54(2026-12-23)\n\n---\n\n### Windows 双架构编译\n\n- 自研编译器新增 x86 后端，复用现有语法分析和类型检查，使用配套 Zig 工具链生成 PE32。x64 后端继续生成 PE32+。编译和运行按目标架构选择运行库，输出目录相互独立。\n- 第三方支持库 SDK 支持双架构打包，加载时检查 DLL 架构、导出和 SHA-256 摘要。命令行编译器新增 --arch 参数。\n\n### OCX 组件与例程\n\n- Windows 工具菜单新增「OCX 组件转支持库」，支持读取类型库和配套 NPK。同位数控件在程序内加载，跨位数控件通过独立宿主调用。\n- 滴答表格和 23 个 Grid++Report 例程分别生成 x86、x64 程序，48 项均通过主窗口启动和退出检查。两种架构均打开了 Grid++Report 打印预览。滴答表格仍提示未注册，未确认最终打印版面。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.54.7z",
+          "size": 221445742,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.54/ycIDE-win-unpacked-v0.0.5-beta.54.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.53",
       "name": "开发测试包 · v0.0.5-beta.53 · 25da646",
       "version": "v0.0.5-beta.53",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.35.7z",
           "size": 97966989,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.35/ycIDE-win-unpacked-v0.0.5-beta.35.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.34",
-      "name": "开发测试包 · v0.0.5-beta.34 · fca2d3a",
-      "version": "v0.0.5-beta.34",
-      "date": "2026-11-09",
-      "publishedAt": "2026-11-09T14:46:58Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.34",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.34(2026-11-09)\n\n---\n\n### 优化调整\n\n- [优化] **官网在线体验随开发版自动更新**：开发版一有更新，官网的「在线体验」就会自动用最新代码重新构建，不用再等每天的定时同步。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.34.7z",
-          "size": 97934120,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.34/ycIDE-win-unpacked-v0.0.5-beta.34.7z"
         }
       ]
     }

@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.53",
+      "name": "开发测试包 · v0.0.5-beta.53 · 25da646",
+      "version": "v0.0.5-beta.53",
+      "date": "2026-12-23",
+      "publishedAt": "2026-12-23T00:03:26Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.53",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.53(2026-12-23)\n\n---\n\n### 易语言源码导入与自研编译器\n\n- 改进旧版工程的语句、跨窗口调用和易包方法解析，支持按映射加载配套模块源码、模板和 .e8 工程配置。\n- 扩展结构数组、类方法、变量交换、引用参数及窗口消息回调的 x64 编译支持。\n- 改进表格、画板、树型框、数据库和脚本等支持库的运行时实现。\n\n### 样例验证\n\n- 使用配套源码和工程配置时，516 个易语言自带样例中有 419 个生成了 x64 可执行文件，比上一版增加 64 个。仍有 97 个未通过编译，运行验证覆盖部分样例。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.53.7z",
+          "size": 218410025,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.53/ycIDE-win-unpacked-v0.0.5-beta.53.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.52",
       "name": "开发测试包 · v0.0.5-beta.52 · 79baa89",
       "version": "v0.0.5-beta.52",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.34.7z",
           "size": 97934120,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.34/ycIDE-win-unpacked-v0.0.5-beta.34.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.33",
-      "name": "开发测试包 · v0.0.5-beta.33 · 9788238",
-      "version": "v0.0.5-beta.33",
-      "date": "2026-11-09",
-      "publishedAt": "2026-11-09T14:32:16Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.33",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.33(2026-11-09)\n\n---\n\n### 新增功能\n\n- [新增] **磨砂玻璃**：工具 → 系统设置 →「背景与透明度」新增「磨砂玻璃」开关和「磨砂强度」滑块（1~40px，默认 8px，越大越模糊）。设置了背景图才能开启磨砂玻璃，开启后才能调磨砂强度，拖动即时生效。\n- [新增] **网页版在线编辑器**：可以在浏览器里体验表格式代码编辑器和窗口设计器（打开即载入示例窗口项目，内容保存在浏览器里），不含编译与运行。开发者用 `npm run build:web` 构建，产物可以放到任意静态网站。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.33.7z",
-          "size": 97934393,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.33/ycIDE-win-unpacked-v0.0.5-beta.33.7z"
         }
       ]
     }

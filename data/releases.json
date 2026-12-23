@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.59",
+      "name": "开发测试包 · v0.0.5-beta.59 · cc1a937",
+      "version": "v0.0.5-beta.59",
+      "date": "2026-12-23",
+      "publishedAt": "2026-12-23T21:20:30Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.59",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.59(2026-12-24)\n\n---\n\n### 精易模块与自研编译器\n\n- 支持工程内线程回调、线程池、时钟和递归许可区。增加 ycIDE 程序之间的跨架构通信，修复 x64 可空回调参数传递。\n- 扩展窗口控件事件、辅助功能、位图处理、COM 引用、本地程序启动、文件属性与 RAR 处理。补充 XMLHTTP 状态通知和 FTP 下载进度回调。\n- 对部分原版地址操作采用受限缓冲区和数值快照，写入快照不会修改原变量。当前应用内的窗口、进程和快捷键接口有使用范围限制，详见模块引用表文档。\n\n### 兼容性验证\n\n- 直接引用精易模块 v10.3.5 的 .ec 成品。2,781 个公开接口中有 2,657 个通过 x86 和 x64 逐项编译检查，比上版新增 129 个，仍有 124 个未通过。\n- 补充双架构实际运行测试，涵盖本地回环服务、隔离剪贴板、临时文件和自建程序。编译统计与功能验证分开计算。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.59.7z",
+          "size": 221887661,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.59/ycIDE-win-unpacked-v0.0.5-beta.59.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.58",
       "name": "开发测试包 · v0.0.5-beta.58 · 6670a3a",
       "version": "v0.0.5-beta.58",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.40.7z",
           "size": 214520117,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.40/ycIDE-win-unpacked-v0.0.5-beta.40.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.39",
-      "name": "开发测试包 · v0.0.5-beta.39 · 3197618",
-      "version": "v0.0.5-beta.39",
-      "date": "2026-12-14",
-      "publishedAt": "2026-12-14T02:40:47Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.39",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.39(2026-12-14)\n\n---\n\n### AI 助手\n\n- [新增] **Windows x64 内置 OpenCode 1.19.6。** Plan 和 Agent 可在 OpenCode 与 ycIDE 自研引擎间切换。OpenCode 的 Plan 模式只读，点击“开始实施”后，Agent 可联动源码、窗口控件和事件，并调用项目编译器验证修改。\n- [新增] **模型右侧可选择权限。** 默认“请求批准”，可在输入框上方查看操作详情，选择“仅允许本次”或“拒绝”。“完全权限”允许 Agent 直接修改文件和执行命令。切换项目后恢复默认权限。\n- [新增] 四种模式均支持用 Ctrl+V 粘贴图片，可预览和移除。单条消息最多 4 张、合计不超过 5 MB，需使用支持图片输入的模型。\n- [优化] 连续同类操作合并显示次数和失败数，展开可查看每次调用的参数和结果。每轮显示用时，折叠执行过程后仍可阅读最终答复。独立窗口同样支持查看详情与审批。\n- [优化] 工具名称和进度提示改用中文，模型在工具调用后继续收到简体中文回复要求。\n- [修复] OpenCode 同模式连续对话不再重复切换模式。提交任务前若连接失败会自动重连一次，并在同一工作台、项目及模型配置下恢复近期文字对话。已提交的任务不会自动重发。\n\n### 编辑器\n\n- [修复] **AI 修改按文件显示差异。** 绿色表示新增，蓝色表示修改，红色显示删除内容。切换标签、窗口设计器或源码显示模式后仍可查看，保存后清除标记。\n- [修复] 单色主题下，编辑器标签使用与项目树一致的文件类型线框图标，便于区分窗口、源码、类和其他项目文件。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.39.7z",
-          "size": 214515261,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.39/ycIDE-win-unpacked-v0.0.5-beta.39.7z"
         }
       ]
     }

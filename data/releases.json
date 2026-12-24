@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.61",
+      "name": "开发测试包 · v0.0.5-beta.61 · 61eddae",
+      "version": "v0.0.5-beta.61",
+      "date": "2026-12-24",
+      "publishedAt": "2026-12-24T01:11:53Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.61",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.61(2026-12-24)\n\n---\n\n### 工程编译与单文件发布\n\n- 编译菜单新增静态编译，可按工程类型生成一个 EXE 或 DLL。自研原生编译器支持系统核心库、控制台和压缩解压库的静态链接。需要独立兼容程序或额外配置的工程会提示原因。\n- 新增编译为指定类型和静态编译为指定类型，可临时选择窗口程序、控制台程序、动态链接库或 ycIDE模块。保留工程默认设置，不占用 Ctrl+1 至 Ctrl+4。\n- 支持导出可在其他工程引用的 .ycm 源码模块，范围为可独立编译的公开子程序。模块包含可读源码，发布前请确认内容。\n- 修复应用内定位 Zig 工具链和 Windows 窗口子系统标记。已验证 x86、x64 单文件独立运行、DLL 宿主调用、模块引用及 IDE 菜单操作。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.61.7z",
+          "size": 223950145,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.61/ycIDE-win-unpacked-v0.0.5-beta.61.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.60",
       "name": "开发测试包 · v0.0.5-beta.60 · 49df776",
       "version": "v0.0.5-beta.60",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.42.7z",
           "size": 214540064,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.42/ycIDE-win-unpacked-v0.0.5-beta.42.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.41",
-      "name": "开发测试包 · v0.0.5-beta.41 · c4f0094",
-      "version": "v0.0.5-beta.41",
-      "date": "2026-12-15",
-      "publishedAt": "2026-12-15T03:10:43Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.41",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.41(2026-12-15)\n\n---\n\n### AI 助手\n\n- [新增] **从空工作区开始开发。** 内置 Agent 和 OpenCode 均可根据需求新建 Windows 窗口、控制台或动态库项目，打开后接续本轮任务。同名项目不会被覆盖。\n\n### 内置 MCP 服务\n\n- [新增] 在「插件 → 已安装 → 内置插件 → MCP 服务」中启用服务并复制连接地址。在 Codex 桌面端「设置 → 插件 → MCP」中添加服务器，选择「流式 HTTP」并粘贴 URL 即可接入。\n- [新增] 提供 22 个工具，支持查询项目、编辑源码与窗口、编译运行、调用工作台命令和开发用户插件。源码开发版还支持修改原生编译器源码并运行验证测试。\n- [优化] 服务默认停用，仅监听本机。持有地址的客户端可读取项目内容，写入和执行操作逐次请求批准。重启 IDE 沿用原地址，端口占用时自动重试。手动停用后旧地址失效。\n\n### 编译器与开发文档\n\n- [新增] 发布语言双版本及编译器、IDE 自举设计与迭代计划，明确版本 2 兼容目标和版本 3 扩展边界。本版尚未启用版本 3 语法。\n- [优化] Windows 原生编译器测试清理临时工程时自动重试，减少文件短暂占用引起的失败。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.41.7z",
-          "size": 214526627,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.41/ycIDE-win-unpacked-v0.0.5-beta.41.7z"
         }
       ]
     }

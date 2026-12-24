@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.60",
+      "name": "开发测试包 · v0.0.5-beta.60 · 49df776",
+      "version": "v0.0.5-beta.60",
+      "date": "2026-12-24",
+      "publishedAt": "2026-12-24T00:36:07Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.60",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.60(2026-12-24)\n\n---\n\n### 精易成品模块与自研编译器\n\n- 支持通过工程回调编号调用整数型子程序，并按工程 DLL 声明校验和调用整数型命令。控制台输出支持中文、字节集和逐行回调。\n- 扩展本地网页文档、文件对话框、任务栏、托盘、窗口截图、组合键和文件权限支持。新增回收站信息查询和本程序 DLL 枚举。\n- 回调和模块编号仅供工程内使用。内存读写、窗口和进程查询有作用域限制，右键菜单仅支持内建复制项，详见模块引用表文档。\n\n### 兼容性验证\n\n- 直接引用精易模块 v10.3.5 的 .ec 成品。2,781 个公开接口中有 2,710 个通过 x86 和 x64 逐项编译检查，较上版新增 53 个，仍有 71 个未通过。\n- 编译通过率为 97.45%。运行测试覆盖工程回调、DLL 调用、隔离窗口、临时文件和本地回环服务等场景。语音和时区接口仅验证了错误处理，尚未验证播放、保存音频或更改系统时区。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.60.7z",
+          "size": 221950413,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.60/ycIDE-win-unpacked-v0.0.5-beta.60.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.59",
       "name": "开发测试包 · v0.0.5-beta.59 · cc1a937",
       "version": "v0.0.5-beta.59",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.41.7z",
           "size": 214526627,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.41/ycIDE-win-unpacked-v0.0.5-beta.41.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.40",
-      "name": "开发测试包 · v0.0.5-beta.40 · 9efba75",
-      "version": "v0.0.5-beta.40",
-      "date": "2026-12-14",
-      "publishedAt": "2026-12-14T13:55:38Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.40",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.40(2026-12-14)\n\n---\n\n### AI 助手\n\n- [新增] **按项目管理会话。** 停靠面板和独立窗口共用会话列表。新会话沿用当前模式，独立保存对话、计划和 OpenCode 上下文。切回旧会话可继续之前的任务。\n- [优化] 会话记录在停靠面板外侧展开，拖动分隔线可调整宽度，重新打开时保留设置。空间不足时，普通窗口会在屏幕工作区内按需加宽。\n- [优化] 独立窗口左侧集中显示会话记录，展开“本会话提问”可定位历史问题。模式切换统一放在输入区。\n\n### 表格编辑器与项目管理器\n\n- [新增] **双击调用名跳转到子程序声明。** 自动展开并高亮目标，优先查找当前文件，也可跳转到项目内唯一匹配的公开子程序。\n- [修复] 折叠子程序后，后续代码、光标和问题列表保留展开时的行号。折叠表格有主题色标记，点击右侧行数标签即可展开。\n- [优化] 公开、静态、参考、可空等表格列统一使用居中的 SVG 对勾。\n- [修复] 打开文件时项目树只高亮选中节点，解决所有子程序同时高亮的问题。修复编辑单元格时按 Shift + ↑/↓ 多选一行的问题。\n\n### 原生编译器与示例\n\n- [新增] **标准计算器示例。** 用内置编译器运行 `examples/standard-calculator/标准计算器.epp`，可逐位输入、连续计算、重复按等号，并使用百分比、平方、开方、倒数和退格。\n- [优化] Windows x64 原生窗口支持控件文本拼接、与文本常量比较、取文本长度、寻找文本和取文本左边。控件可使用指定字体，标签支持横向对齐，按钮采用系统主题。\n- [修复] 修正中文引号内文本影响加减和乘除表达式解析的问题。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.40.7z",
-          "size": 214520117,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.40/ycIDE-win-unpacked-v0.0.5-beta.40.7z"
         }
       ]
     }

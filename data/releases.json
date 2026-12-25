@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.63",
+      "name": "开发测试包 · v0.0.5-beta.63 · d4e16b0",
+      "version": "v0.0.5-beta.63",
+      "date": "2026-12-25",
+      "publishedAt": "2026-12-25T02:01:50Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.63",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.63(2026-12-25)\n\n---\n\n### Windows 双架构普通编译与精易模块兼容性\n\n- 改进 DLL 数组传参和写回，支持按行传递定长结构数组、动态字节数组和短整数数组。计算下标只求值一次，越界或调用期间数组长度发生变化时会报错。\n- 修复旧工程追加结构数组成员时的数据保留问题。树型框和超级列表框例程已在 x86、x64 下验证本进程控件批量插入及计数。\n- 精易 v10.3.5 成品 .ec 新增 10 个接口通过代码生成检查，覆盖本机端口查询、系统信息、磁盘特征字、指定域名 Cookie 清理和任务栏操作。任务栏接口仅验证失败返回，实际固定与取消固定受 Windows 限制。\n- 两种架构各有 506/516 个自带例程通过普通编译，累计运行验证覆盖 251 个源码条目。精易模块各有 2722/2781 个公开入口通过代码生成检查，实际运行覆盖部分接口。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.63.7z",
+          "size": 236006393,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.63/ycIDE-win-unpacked-v0.0.5-beta.63.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.62",
       "name": "开发测试包 · v0.0.5-beta.62 · 4245c7d",
       "version": "v0.0.5-beta.62",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.44.7z",
           "size": 215327927,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.44/ycIDE-win-unpacked-v0.0.5-beta.44.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.43",
-      "name": "开发测试包 · v0.0.5-beta.43 · 2da989e",
-      "version": "v0.0.5-beta.43",
-      "date": "2026-12-15",
-      "publishedAt": "2026-12-15T10:39:55Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.43",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.43(2026-12-15)\n\n---\n\n### 易语言支持库\n\n- [新增] 在「查看 → 支持库」中可按需启用 65 个新增支持库包。其中 9 个库已接入全部公开命令，应用接口支持库已接入 43 / 98 条，另外 55 个库仅提供接口查阅和代码补全。调用尚未实现的命令时，编译器会给出提示。易向导和易 LOGO 暂不迁移。\n- [新增] Windows x64 工程使用 Zig 可运行自定义图形、两种正则表达式、远程服务、邮件接收、文字编码转换、数据图表和 ycUI 按钮等示例功能。图形文档采用 ycIDE 格式，远程服务目前仅验证了 ycIDE 双端通信。\n- [新增] 压缩解压支持库支持文件、文件夹和字节集压缩，支持解压 ZIP、GBK 和 UTF-8 文件名、进度回调及取消。取消或失败时保留原有文件。暂不支持加密和分卷 ZIP。\n- [新增] 源码仓库提供 70 项中文名称与目录对照清单、各库运行进度和示例工程。可在 examples/ecompress 中运行「字节集往返」和「压缩进度」验证第 10 项。\n\n### 编辑器与窗口设计器\n\n- [优化] 新建项目和工具箱中的 Win32 名称统一显示为「系统原生窗口」和「系统原生控件」。原有项目继续使用已保存的窗口设置。\n- [优化] 支持库面板和代码补全可查看新增库的命令、成员及说明。仅提供接口的组件不会出现在设计器工具箱中。\n- [修复] 按核心支持库帮助校正命令返回类型、参数和说明，修复同名全局命令与对象成员混用的问题。修正常量与同名变量、成员或命令发生冲突的问题。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.43.7z",
-          "size": 215269540,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.43/ycIDE-win-unpacked-v0.0.5-beta.43.7z"
         }
       ]
     }

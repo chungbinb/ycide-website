@@ -3,6 +3,23 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.62",
+      "name": "开发测试包 · v0.0.5-beta.62 · 4245c7d",
+      "version": "v0.0.5-beta.62",
+      "date": "2026-12-25",
+      "publishedAt": "2026-12-25T01:06:48Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.62",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.62(2026-12-25)\n\n---\n\n### 双架构普通编译和第三方支持库\n\n- Windows 普通工程可使用自研后端直接生成 x86 或 x64 程序，按需复制匹配架构的预编译运行库。普通工程构建无需调用 Zig、LLVM 或 MSVC。EUI 工程仍使用独立 SDK。\n- 支持安装和直接引用 .yclib。第三方可交付易语言源码、闭源 DLL 或附带原生源码的 DLL。加载时检查清单、摘要、入口和架构，缺少目标实现时明确报错。\n- 增加 DLL 序号导入和部分 x86 COFF 整数运算的 x64 转换，改进精易成品模块调用、旧工程文本处理和窗口兼容性。\n- 两种架构各有 69 个支持库代表程序通过独立运行验证，503/516 个随附例程通过编译。精易 v10.3.5 成品模块各有 2712/2781 个公开入口通过代码生成检查，实际运行仅覆盖部分接口。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.62.7z",
+          "size": 236000871,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.62/ycIDE-win-unpacked-v0.0.5-beta.62.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.61",
       "name": "开发测试包 · v0.0.5-beta.61 · 61eddae",
       "version": "v0.0.5-beta.61",
@@ -322,23 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.43.7z",
           "size": 215269540,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.43/ycIDE-win-unpacked-v0.0.5-beta.43.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.42",
-      "name": "开发测试包 · v0.0.5-beta.42 · 259bb10",
-      "version": "v0.0.5-beta.42",
-      "date": "2026-12-15",
-      "publishedAt": "2026-12-15T05:55:31Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.42",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.42(2026-12-15)\n\n---\n\n### Windows x64 原生编译器\n\n- [新增] 版本 2 工程支持跨程序集调用公开子程序、嵌套调用、递归、计次循环和变量循环。支持整数型、逻辑型、文本型、字节集以及程序集变量和全局变量。\n- [新增] 支持一维定长和动态数组、基础自定义数据类型、参考与可空参数组合。可按 UTF-8 处理中文文本、读写文件、切分字节集和读取小端整数。\n- [新增] 在源码仓库中执行 `npm run build:ycc0` 可构建独立引导编译器，用 Node.js 22 或更高版本检查、构建和运行工程。命令行和 IDE 共用编译核心及诊断。\n- [优化] 连续读取 UTF-8 文本时复用上次定位结果，减少扫描长源码时的重复计算。\n- [修复] 原生程序从 IDE 和命令行启动时均以工程目录为工作目录。修正引号内括号、数组下标运算和其他程序集的私有名称影响表达式解析或调用的问题。\n\n### 编辑器与示例\n\n- [修复] 构建时使用当前文件的未保存内容，包含已清空的缓冲区。修复同名文件混用和文本模式切换标签后无法撤销的问题。\n- [新增] 编辑器和编译器统一识别源码版本。无版本声明的旧文件按版本 2 处理并保留原样。版本 3 目前可查看，构建时会明确提示暂未支持。\n- [新增] 源码仓库提供三个可运行工程。记事本可打开和保存多行中文笔记，JSON 解析器可处理嵌套结构并定位错误，词法分析器可扫描自身源码并输出记号与行列。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.42.7z",
-          "size": 214540064,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.42/ycIDE-win-unpacked-v0.0.5-beta.42.7z"
         }
       ]
     }

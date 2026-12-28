@@ -3,6 +3,57 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.66",
+      "name": "开发测试包 · v0.0.5-beta.66 · a4a7f62",
+      "version": "v0.0.5-beta.66",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T04:06:35Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.66",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.66(2026-12-28)\n\n- 更新服务器增加 HTTPS 备用端口，批量上传小文件并保留按文件下载的字节范围。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.66.7z",
+          "size": 236006698,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.66/ycIDE-win-unpacked-v0.0.5-beta.66.7z"
+        }
+      ]
+    },
+    {
+      "tag": "dev-v0.0.5-beta.65",
+      "name": "开发测试包 · v0.0.5-beta.65 · 827451e",
+      "version": "v0.0.5-beta.65",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T03:56:16Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.65",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.65(2026-12-28)\n\n- 修复 Windows 自动发布任务未读取部署环境密钥的问题，增加增量上传进度记录。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.65.7z",
+          "size": 236006668,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.65/ycIDE-win-unpacked-v0.0.5-beta.65.7z"
+        }
+      ]
+    },
+    {
+      "tag": "dev-v0.0.5-beta.64",
+      "name": "开发测试包 · v0.0.5-beta.64 · 9c06b5e",
+      "version": "v0.0.5-beta.64",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T03:42:58Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.64",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.64(2026-12-28)\n\n- Windows 打包流程增加增量发布任务，复用已有文件并为更新清单生成签名。仍可从 GitHub Release 下载完整包。\n- 本次仅包含发布端，IDE 内暂未开放自动更新。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.64.7z",
+          "size": 236006708,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.64/ycIDE-win-unpacked-v0.0.5-beta.64.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.63",
       "name": "开发测试包 · v0.0.5-beta.63 · d4e16b0",
       "version": "v0.0.5-beta.63",
@@ -288,57 +339,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.47.7z",
           "size": 217896569,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.47/ycIDE-win-unpacked-v0.0.5-beta.47.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.46",
-      "name": "开发测试包 · v0.0.5-beta.46 · e81623c",
-      "version": "v0.0.5-beta.46",
-      "date": "2026-12-21",
-      "publishedAt": "2026-12-21T09:20:47Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.46",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.46(2026-12-21)\n\n---\n\n### 自研 Windows x64 编译器\n\n- 支持对象方法、动态数组返回、双精度矩阵、扩展控件及部分事件回调。修复字节集字面量中的逗号导致参数拆分错误的问题。\n- 独立 ycc0 内嵌运行库，按实际调用校验并分发 DLL。发布程序时请一并复制输出目录中的 DLL。\n- 73 个支持库示例中有 71 个通过原生编译检查，60 个完成运行测试。局域网主机枚举与可执行文件数据转换示例尚未接入。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.46.7z",
-          "size": 217887351,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.46/ycIDE-win-unpacked-v0.0.5-beta.46.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.45",
-      "name": "开发测试包 · v0.0.5-beta.45 · 4050644",
-      "version": "v0.0.5-beta.45",
-      "date": "2026-12-21",
-      "publishedAt": "2026-12-21T05:15:16Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.45",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.45(2026-12-21)\n\n---\n\n### AI 助手\n\n- 默认模型显示为 DeepSeek V4.1 Flash 1214，沿用官方 deepseek-flash 接口，保留原有密钥和自定义模型。\n\n### 支持库与编译器\n\n- 接入高级表格、代码编辑框、办公自动化、XML、SQLite、MySQL、Java、图形和多媒体等支持库，新增示例工程及人工验收说明。\n- 65 个支持库包共接入 2999 条公开命令。应用接口、网络通讯支持库二和网络拦截支持库仍有 29 条命令未接入。外部服务、设备和旧版兼容限制详见《易语言支持库导入》。\n- 修复二维查询结果下标、同名变量、窗口句柄与文档指针的编译问题，完善设计器控件预览。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.45.7z",
-          "size": 215371591,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.45/ycIDE-win-unpacked-v0.0.5-beta.45.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.44",
-      "name": "开发测试包 · v0.0.5-beta.44 · 31dad93",
-      "version": "v0.0.5-beta.44",
-      "date": "2026-12-20",
-      "publishedAt": "2026-12-20T13:51:44Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.44",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.44(2026-12-20)\n\n---\n\n### 易语言支持库\n\n- [新增] Windows 可使用控制台、编码转换、可执行文件数据转换、端口访问、局域网、拖放及超级菜单。端口访问依赖系统驱动。\n- [新增] 语音合成与识别、位图处理、TCP 和 UDP 通讯、网络传送、通用对象、数值计算及设备采集。网络通讯二只支持离线报头读取，网络拦截不提供驱动安装、卸载及启停。\n- [新增] ADO 数据库和记录集、节点与容器、农历换算、树型框、超级列表框和矢量动画。矢量动画支持部分未压缩 SWF 转换，使用 YCVA v1 格式，不能直接读取原版 EVA。\n- [新增] 扩展界面二、三、五、六提供富文本编辑、图片组、动画框、卷帘菜单、高级选择夹、气球提示和多功能条。动画布局采用本项目格式，碰撞按外接矩形判断。部分皮肤、事件和原版文档转换器尚未兼容。\n- [新增] 进程通讯支持命名管道、邮槽和内存映射文件。仓库随附示例和运行范围说明，详见《易语言支持库导入》。\n\n### 编译器与设计器\n\n- [修复] 读取同一库的多个编译协议，支持共享成员方法、设计器组件传参及树节点批量插入。修复简繁转换丢失部分 Unicode 字符的问题。\n- [优化] 增加原生控件工具箱预览、日期时间型数组支持和长整数型输出参数诊断。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.44.7z",
-          "size": 215327927,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.44/ycIDE-win-unpacked-v0.0.5-beta.44.7z"
         }
       ]
     }

@@ -1,194 +1,274 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ycIDE - 现代化开发体验</title>
-  <meta name="description" content="ycIDE 官方网站：专注效率、稳定与团队协作的现代化开发平台。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261109b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ycIDE · 易承语言开发环境 | 用中文，写出桌面应用</title>
+  <meta name="description" content="ycIDE 是开源的易承语言开发环境，支持表格编程、可视化窗口设计、AI 辅助和 Windows x86 / x64 原生编译。下载桌面版、在线体验编辑器，或加入开发者社区。" />
+  <meta name="theme-color" content="#fffaf7" />
+  <link rel="canonical" href="https://ycide.dev/" />
+  <link rel="icon" href="assets/home/small.svg" type="image/svg+xml" />
+  <meta property="og:title" content="ycIDE · 用中文，写出桌面应用" />
+  <meta property="og:description" content="易承语言的开源开发环境。拖放控件，编写中文代码，编译成 Windows 应用。" />
+  <meta property="og:url" content="https://ycide.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ycide.dev/assets/home/sky-light.webp" />
+  <script>
+    // 首次打开沿用浅色设计。回访时，在绘制首屏前恢复用户的选择。
+    try {
+      if (localStorage.getItem("ycide.site.theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261229" />
+  <script src="script.js?v=20261229" defer></script>
+  <script src="releases.js?v=20261229" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#home">跳到主要内容</a>
   <header class="site-header">
-    <div class="container nav-wrap">
+    <div class="wrapper bar">
       <a href="#home" class="brand" aria-label="ycIDE 首页">
-        <span class="brand-mark">yc</span>
-        <span class="brand-text">ycIDE</span>
+        <img src="assets/home/small.svg" width="40" height="40" alt="" />ycIDE
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">菜单</button>
-      <nav class="nav" id="mainNav">
+      <nav id="mainNav" aria-label="主导航">
+        <a href="#features">产品功能</a>
+        <a href="#preview" class="mobile-only">界面预览</a>
+        <a href="playground/" target="_blank" rel="noopener noreferrer">在线体验<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+        <a href="https://github.com/chungbinb/ycIDE-electron/tree/dev/lib" target="_blank" rel="noopener noreferrer">支持库</a>
         <a href="#changelog">更新日志</a>
-        <a href="#features">功能</a>
-        <a href="#preview">预览</a>
-        <a href="playground/" target="_blank" rel="noopener">在线体验</a>
-        <a href="#plans">友链</a>
-        <a href="https://github.com/chungbinb/ycIDE-electron/tree/main/lib" target="_blank" rel="noopener noreferrer">支持库</a>
-        <a href="https://github.com/chungbinb/ycIDE-electron/issues" target="_blank" rel="noopener noreferrer">联系</a>
+        <a class="forum-link" href="https://bbs.ycide.dev/" target="_blank" rel="noopener noreferrer">社区论坛<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
       </nav>
+      <div class="header-actions">
+        <a class="github-link" href="https://github.com/chungbinb/ycIDE-electron" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 ycIDE 源码" title="查看 GitHub 源码"><svg class="icon i-github" aria-hidden="true"><use href="assets/home/icons.svg#github"/></svg><span>GitHub</span></a>
+        <button type="button" class="icon-button theme-toggle" id="themeToggle" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon i-moon" aria-hidden="true"><use href="assets/home/icons.svg#moon"/></svg><svg class="icon i-sun" aria-hidden="true"><use href="assets/home/icons.svg#sun"/></svg>
+        </button>
+        <button type="button" class="nav-download" data-download aria-controls="downloadMenu" aria-expanded="false"><svg class="icon i-down" aria-hidden="true"><use href="assets/home/icons.svg#down"/></svg>下载</button>
+        <button type="button" class="icon-button" id="menuToggle" aria-controls="mainNav" aria-expanded="false" aria-label="打开菜单">
+          <svg class="icon i-hamburger" aria-hidden="true"><use href="assets/home/icons.svg#hamburger"/></svg><svg class="icon i-close" aria-hidden="true"><use href="assets/home/icons.svg#close"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="home">
-    <section class="hero-section">
-      <div class="orb orb-a" aria-hidden="true"></div>
-      <div class="orb orb-b" aria-hidden="true"></div>
-      <div class="container hero-grid reveal-up">
-        <div class="hero-copy">
-          <p class="eyebrow">Professional . Bright . Trustworthy</p>
-          <h1>让中文开发更高效</h1>
-          <p>
-            ycIDE 提供现代化开发工作流，兼顾新成员上手效率与大规模项目稳定性。
-            你可以现在先体验前端交互界面。
-          </p>
-          <div class="hero-actions">
-            <a href="https://github.com/chungbinb/ycIDE-electron/releases" class="btn btn-primary" id="downloadBtn" target="_blank" rel="noopener noreferrer">下载最新版</a>
-            <a href="#features" class="btn btn-ghost">查看核心能力</a>
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <div class="landscape" aria-hidden="true">
+          <span class="plane"></span>
+          <span class="clouds"></span>
+          <i class="petal"></i><i class="petal"></i><i class="petal"></i>
+          <i class="star"></i><i class="star"></i><i class="star"></i>
+        </div>
+        <a id="versionNote" class="version" href="#changelog">
+          <span id="versionNumber">版本与更新说明</span>
+          <span id="versionChannel" hidden></span><svg class="icon i-chevron" aria-hidden="true"><use href="assets/home/icons.svg#chevron"/></svg>
+        </a>
+        <h1 id="headline">用<span class="emphasis">中文<svg viewBox="0 0 160 20" aria-hidden="true">
+          <path fill="currentColor" d="M3 14C37 4 104-1 155 10C130 9 92 9 62 12C91 9 120 8 140 15C91 10 29 14 5 18Q0 18 3 14Z"/>
+        </svg></span><span class="comma">，</span><br class="mobile-only" />写出桌面应用</h1>
+        <p class="lede">ycIDE 是开源的易承语言开发环境，<br class="mobile-only" />支持表格编程、可视化窗口设计和 AI 辅助。</p>
+        <div class="actions desktop-only">
+          <button type="button" class="button primary" id="downloadBtn" data-download aria-controls="downloadMenu" aria-expanded="false"><svg class="icon i-win" aria-hidden="true"><use href="assets/home/icons.svg#win"/></svg>下载 Windows 版</button>
+          <a class="button secondary" href="playground/" target="_blank" rel="noopener noreferrer"><svg class="icon i-squarePlay" aria-hidden="true"><use href="assets/home/icons.svg#squarePlay"/></svg>在线体验</a>
+        </div>
+        <p class="note desktop-only">在线体验无需安装，编译运行请用桌面版</p>
+        <div class="actions mobile-only">
+          <a class="button primary" href="#preview"><svg class="icon i-squarePlay" aria-hidden="true"><use href="assets/home/icons.svg#squarePlay"/></svg>查看示例</a>
+          <a class="button secondary" href="https://bbs.ycide.dev/" target="_blank" rel="noopener noreferrer"><svg class="icon i-chat" aria-hidden="true"><use href="assets/home/icons.svg#chat"/></svg>进入社区</a>
+        </div>
+        <p class="note mobile-only">建议在电脑上体验或使用 Windows 桌面版</p>
+      </div>
+
+      <figure class="showcase" id="preview" data-view="code" data-appearance="light" aria-label="ycIDE 软件界面">
+        <button type="button" class="screen" id="openPreview" aria-haspopup="dialog" aria-label="放大查看表格编辑界面">
+          <span class="screen-label mobile-only">
+            <img id="previewIcon" src="assets/home/eyc.svg" width="16" height="16" alt="" />
+            <span id="previewTitle">公共函数.eyc › 问候语</span><svg class="icon i-expand" aria-hidden="true"><use href="assets/home/icons.svg#expand"/></svg>
+          </span>
+          <span class="screen-crop">
+            <img id="previewImage" src="assets/home/code-light.webp" alt="ycIDE 表格编辑器中的问候语子程序" width="2240" height="1264" fetchpriority="high" />
+          </span>
+        </button>
+        <figcaption class="preview-tools">
+          <div class="choices" role="group" aria-label="选择预览界面">
+            <button type="button" data-view="code" aria-pressed="true"><svg class="icon i-grid" aria-hidden="true"><use href="assets/home/icons.svg#grid"/></svg>表格编辑</button>
+            <button type="button" data-view="window" aria-pressed="false"><svg class="icon i-tool" aria-hidden="true"><use href="assets/home/icons.svg#tool"/></svg>窗口设计</button>
+            <button type="button" data-view="assist" aria-pressed="false"><svg class="icon i-ai" aria-hidden="true"><use href="assets/home/icons.svg#ai"/></svg>AI 助手</button>
           </div>
-          <p class="hero-version-note" id="versionNote">最新版本请查看 <a href="#changelog">更新日志</a></p>
-        </div>
+          <button type="button" id="previewTheme" class="icon-button theme-toggle" aria-label="预览深色编辑器" title="预览深色编辑器"><svg class="icon i-moon" aria-hidden="true"><use href="assets/home/icons.svg#moon"/></svg><svg class="icon i-sun" aria-hidden="true"><use href="assets/home/icons.svg#sun"/></svg></button>
+          <button type="button" id="expandPreview" class="icon-button desktop-only" aria-label="放大预览" aria-haspopup="dialog" title="放大预览"><svg class="icon i-expand" aria-hidden="true"><use href="assets/home/icons.svg#expand"/></svg></button>
+        </figcaption>
+        <p class="preview-caption" id="previewCaption" aria-live="polite"></p>
+      </figure>
+    </section>
 
-        <div class="hero-panel">
-          <div class="hero-panel-head">
-            <p class="hero-panel-label">核心体验</p>
-            <h3>一次打开开发全链路</h3>
+    <div class="wrapper content">
+      <section id="features" class="lesson" aria-labelledby="lessonTitle">
+        <div class="lesson-copy">
+          <h2 id="lessonTitle">从一个按钮开始</h2>
+          <div class="steps">
+            <div class="step">
+              <h3><button type="button" aria-expanded="true" aria-controls="designText designPanel" data-step="design">
+                <svg class="icon i-tool" aria-hidden="true"><use href="assets/home/icons.svg#tool"/></svg>拖放控件，设计窗口<svg class="icon i-chevron" aria-hidden="true"><use href="assets/home/icons.svg#chevron"/></svg>
+              </button></h3>
+              <p id="designText">拖入编辑框和按钮。双击「打招呼」，就能跳到按钮的单击事件。</p>
+            </div>
+            <div class="step">
+              <h3><button type="button" aria-expanded="false" aria-controls="eventText eventPanel" data-step="event">
+                <svg class="icon i-grid" aria-hidden="true"><use href="assets/home/icons.svg#grid"/></svg>用中文写逻辑<svg class="icon i-chevron" aria-hidden="true"><use href="assets/home/icons.svg#chevron"/></svg>
+              </button></h3>
+              <p id="eventText" hidden>读取编辑框里的名字。名字为空时提示输入，否则调用「问候语」，根据时间打招呼。</p>
+            </div>
+            <div class="step">
+              <h3><button type="button" aria-expanded="false" aria-controls="runText runPanel" data-step="run">
+                <svg class="icon i-cpu" aria-hidden="true"><use href="assets/home/icons.svg#cpu"/></svg>编译成 Windows 程序<svg class="icon i-chevron" aria-hidden="true"><use href="assets/home/icons.svg#chevron"/></svg>
+              </button></h3>
+              <p id="runText" hidden>在桌面版选择 x86 或 x64 后编译运行。在这里也可以输入名字，试试按钮的效果。</p>
+            </div>
           </div>
-          <ul class="hero-highlights">
-            <li>
-              <h4>工程管理</h4>
-              <p>项目树、资源、模块一体化管理，减少频繁切换的认知负担。</p>
-            </li>
-            <li>
-              <h4>代码编辑</h4>
-              <p>文本模式与表格模式并存，方便切换为实际的文本模式查看代码和AI分析</p>
-            </li>
-            <li>
-              <h4>调试与输出</h4>
-              <p>编译输出、调试状态、错误定位集中呈现，问题闭环更直接。</p>
-            </li>
-          </ul>
+          <a class="more desktop-only" href="playground/" target="_blank" rel="noopener noreferrer">打开在线示例<svg class="icon i-arrow" aria-hidden="true"><use href="assets/home/icons.svg#arrow"/></svg></a>
+          <button class="more mobile-only" type="button" id="nextStep"><span>查看窗口代码</span><svg class="icon i-arrow" aria-hidden="true"><use href="assets/home/icons.svg#arrow"/></svg></button>
         </div>
-      </div>
-    </section>
-
-    <section class="changelog-section" id="changelog">
-      <div class="container reveal-up">
-        <div class="changelog-head">
-          <h2>更新日志</h2>
-          <a class="changelog-all" id="releasesLink" href="https://github.com/chungbinb/ycIDE-electron/releases" target="_blank" rel="noopener noreferrer">全部版本 →</a>
-        </div>
-        <p class="section-subtitle">自动同步自 GitHub Releases。</p>
-        <div class="changelog-list" id="changelogList">
-          <p class="changelog-empty">正在加载版本信息…</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature-section" id="features">
-      <div class="container reveal-up">
-        <h2>围绕易承开发流程构建的核心能力</h2>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>工程结构一屏掌控</h3>
-            <p>窗口、程序集、全局变量、资源等节点集中管理，项目结构与代码入口保持同频。</p>
-          </article>
-          <article class="feature-card">
-            <h3>双模式编辑协同</h3>
-            <p>文本编辑与表格化编辑并行可用，在保持语义准确的同时提升大文件维护效率。</p>
-          </article>
-          <article class="feature-card">
-            <h3>AI 与调试联动</h3>
-            <p>AI 助手、错误列表、输出面板同域协作，定位问题到修复验证的链路更短、更直接。</p>
-          </article>
-          <article class="feature-card">
-            <h3>中文编程体验</h3>
-            <p>围绕中文开发者习惯设计语义与交互，让阅读、编写、维护都更自然顺手。</p>
-          </article>
-          <article class="feature-card">
-            <h3>继承易语言语法和表格</h3>
-            <p>兼容易语言语法和表格，在迁移与重构过程中最大限度复用历史资产。</p>
-          </article>
-          <article class="feature-card">
-            <h3>原生 64 位支持</h3>
-            <p>面向现代系统与大内存场景优化运行能力，满足更复杂项目的性能与稳定性需求。</p>
-          </article>
-          <article class="feature-card">
-            <h3>全面 Unicode 支持</h3>
-            <p>从编辑、编译到输出链路保持统一编码能力，跨语言文本处理更准确、更可靠。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="preview-section" id="preview">
-      <div class="container reveal-up">
-        <h2>软件界面主题预览（静态展示）</h2>
-        <div class="theme-compare" id="themeCompare" aria-label="ycIDE 浅色与深色主题对比">
-          <img class="theme-compare-base" src="img/PixPin_2026-05-09_13-43-03.png" width="1589" height="980" alt="ycIDE 浅色主题界面" loading="lazy" />
-          <div class="theme-compare-overlay" id="themeCompareOverlay">
-            <img src="img/PixPin_2026-05-09_13-43-22.png" width="1589" height="980" alt="ycIDE 深色主题界面" loading="lazy" />
+        <div class="demo">
+          <div id="designPanel">
+            <div class="demo-bar">
+              <span><img src="assets/home/efw.svg" width="20" height="20" alt="" />_启动窗口.efw</span>
+              <span><svg class="icon i-tool" aria-hidden="true"><use href="assets/home/icons.svg#tool"/></svg>窗口设计器</span>
+            </div>
+            <button type="button" id="designExample" class="demo-crop" aria-label="查看打招呼按钮的单击事件代码">
+              <img data-shot="window" src="assets/home/window-light.webp" loading="lazy" width="2240" height="1264" alt="窗口设计器中的编辑框和打招呼按钮" />
+              <span class="pointer" aria-hidden="true"><svg class="icon i-cursor" aria-hidden="true"><use href="assets/home/icons.svg#cursor"/></svg><span>双击</span></span>
+            </button>
           </div>
-          <div class="theme-compare-divider" id="themeCompareDivider" aria-hidden="true"></div>
-        </div>
-        <p class="preview-note">鼠标移动到最左侧时完整显示浅色主题，移动到最右侧时完整显示深色主题。</p>
-        <div class="playground-cta">
-          <div>
-            <h3>想亲手试试？</h3>
-            <p>在浏览器里直接打开 ycIDE：表格式代码编辑、拼音补全、窗口设计器都能用，无需安装。编译和运行请使用桌面版。</p>
+          <div id="eventPanel" hidden>
+            <div class="demo-bar">
+              <span><img src="assets/home/eyc.svg" width="20" height="20" alt="" />_启动窗口.eyc</span>
+              <button type="button" id="runExample">试试效果<svg class="icon i-arrow" aria-hidden="true"><use href="assets/home/icons.svg#arrow"/></svg></button>
+            </div>
+            <div class="demo-crop">
+              <img data-shot="event" src="assets/home/event-light.webp" loading="lazy" width="2240" height="1264" alt="按钮的单击事件读取编辑框内容并调用问候语" />
+            </div>
           </div>
-          <a href="playground/" class="btn btn-primary" target="_blank" rel="noopener">打开在线体验</a>
+          <div id="runPanel" hidden>
+            <div class="demo-bar">
+              <span><svg class="icon i-win" aria-hidden="true"><use href="assets/home/icons.svg#win"/></svg>运行效果示例</span>
+              <button type="button" id="resetExample">返回设计<svg class="icon i-tool" aria-hidden="true"><use href="assets/home/icons.svg#tool"/></svg></button>
+            </div>
+            <div class="demo-output">
+              <form id="greetingForm" class="greeting">
+                <label for="nameInput">输入你的名字，然后点击「打招呼」</label>
+                <div>
+                  <input id="nameInput" name="name" value="易承" maxlength="20" autocomplete="off" />
+                  <button class="primary" type="submit">打招呼</button>
+                </div>
+                <output id="greetingResult" for="nameInput" aria-live="polite"></output>
+              </form>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="plan-section" id="plans">
-      <div class="container reveal-up">
-        <h2>友情链接</h2>
-        <div class="timeline">
-          <a class="timeline-item" href="https://github.com/chungbinb/ycIDE-electron" target="_blank" rel="noopener noreferrer">
-            <p class="step">Link 01</p>
-            <h3>ycIDE-electron 仓库</h3>
-            <p>查看源码、提交记录与项目整体结构。</p>
-          </a>
-          <a class="timeline-item" href="https://github.com/chungbinb/ycIDE-electron/issues" target="_blank" rel="noopener noreferrer">
-            <p class="step">Link 02</p>
-            <h3>问题反馈与建议</h3>
-            <p>提交 Bug、功能建议与使用反馈。</p>
-          </a>
-          <a class="timeline-item" href="https://www.dywt.com.cn/" target="_blank" rel="noopener noreferrer">
-            <p class="step">Link 03</p>
-            <h3>易语言</h3>
-            <p>了解易语言的相关信息与资源。</p>
-          </a>
-          <a class="timeline-item" href="https://github.com/chungbinb/ycIDE-electron/releases" target="_blank" rel="noopener noreferrer">
-            <p class="step">Link 04</p>
-            <h3>历史版本</h3>
-            <p>获取版本发布包与版本说明。</p>
-          </a>
-          <a class="timeline-item" href="https://janelang.cn/" target="_blank" rel="noopener noreferrer">
-            <p class="step">Link 05</p>
-            <h3>简语言</h3>
-            <p>了解简语言的相关信息与资源。</p>
-          </a>
-          <a class="timeline-item" href="https://bbs.ijingyi.com" target="_blank" rel="noopener noreferrer">
-            <p class="step">Link 06</p>
-            <h3>精易论坛</h3>
-            <p>了解精易论坛的相关信息与资源。</p>
-          </a>
+      <section id="resources" class="resources" aria-label="开发资源">
+        <article>
+          <h3><a href="https://github.com/chungbinb/ycIDE-electron/blob/dev/docs/OpenCode智能体.md" target="_blank" rel="noopener noreferrer"><svg class="icon i-ai" aria-hidden="true"><use href="assets/home/icons.svg#ai"/></svg>AI 代码助手<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a></h3>
+          <p>从解释一段代码到规划项目改动，可按需要切换对话、编辑、计划和智能体模式。</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/chungbinb/ycIDE-electron/blob/dev/docs/插件开发指南.md" target="_blank" rel="noopener noreferrer"><svg class="icon i-box" aria-hidden="true"><use href="assets/home/icons.svg#box"/></svg>支持库与插件<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a></h3>
+          <p>安装 <a href="https://github.com/chungbinb/ycIDE-electron/tree/dev/sdk/native" target="_blank" rel="noopener noreferrer">.yclib 支持库</a>来复用命令，也能用易语言或 JavaScript 开发插件。</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/chungbinb/ycIDE-electron/blob/dev/docs/IDE-MCP.md" target="_blank" rel="noopener noreferrer"><svg class="icon i-branch" aria-hidden="true"><use href="assets/home/icons.svg#branch"/></svg>本机 MCP 服务<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a></h3>
+          <p>连接 Codex 等客户端，直接在 ycIDE 里创建项目、编辑代码和设计窗口。</p>
+        </article>
+      </section>
+
+      <section class="community" id="community" aria-labelledby="communityTitle">
+        <img class="mascot" src="assets/home/mascot.svg" width="210" height="210" alt="蜜桃小狐" loading="lazy" />
+        <div class="community-copy">
+          <h2 id="communityTitle">ycIDE 开发者社区</h2>
+          <p>来这里提问、分享源码，或晒出你做的应用。</p>
+          <a class="button primary" href="https://bbs.ycide.dev/" target="_blank" rel="noopener noreferrer">进入论坛<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
         </div>
-      </div>
-    </section>
+        <div class="boards">
+          <a href="https://bbs.ycide.dev/forum.php?mod=forumdisplay&amp;fid=8" target="_blank" rel="noopener noreferrer"><svg class="icon i-book" aria-hidden="true"><use href="assets/home/icons.svg#book"/></svg>新手入门<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+          <a href="https://bbs.ycide.dev/forum.php?mod=forumdisplay&amp;fid=19" target="_blank" rel="noopener noreferrer"><svg class="icon i-code" aria-hidden="true"><use href="assets/home/icons.svg#code"/></svg>源码分享<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+          <a href="https://bbs.ycide.dev/forum.php?mod=forumdisplay&amp;fid=16" target="_blank" rel="noopener noreferrer"><svg class="icon i-box" aria-hidden="true"><use href="assets/home/icons.svg#box"/></svg>支持库<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+          <a href="https://bbs.ycide.dev/forum.php?mod=forumdisplay&amp;fid=10" target="_blank" rel="noopener noreferrer"><svg class="icon i-chat" aria-hidden="true"><use href="assets/home/icons.svg#chat"/></svg>问题求助<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+        </div>
+      </section>
+
+      <section class="changes" id="changelog" aria-labelledby="releaseTitle">
+        <div class="changes-head">
+          <h2 id="releaseTitle">近期更新</h2>
+          <a id="releasesLink" class="more" href="https://github.com/chungbinb/ycIDE-electron/releases" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看全部版本">全部版本<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+          <a class="more" href="https://bbs.ycide.dev/forum.php?mod=forumdisplay&amp;fid=7" target="_blank" rel="noopener noreferrer">论坛版本帖<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+        </div>
+        <div id="changelogList">
+          <p class="changelog-empty">可在 <a href="https://github.com/chungbinb/ycIDE-electron/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 查看更新说明并下载。</p>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="container footer-wrap">
-      <p>© <span id="year"></span> ycIDE. All rights reserved.</p>
-      <a href="mailto:team@ycide.dev">team@ycide.dev</a>
+  <footer id="contact">
+    <div class="wrapper footer-row">
+      <a class="brand" href="#home"><img src="assets/home/small.svg" width="30" height="30" alt="" />ycIDE</a>
+      <small>© <span id="year">2026</span> ycIDE</small>
+      <div class="footer-links">
+        <a href="https://github.com/chungbinb/ycIDE-electron" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+        <a href="https://github.com/chungbinb/ycIDE-electron/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+        <details id="plans">
+          <summary>友情链接</summary>
+          <div>
+            <a href="https://www.dywt.com.cn/" target="_blank" rel="noopener noreferrer">易语言<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+            <!-- https://janelang.cn/ 证书恢复后可重新启用链接。 -->
+            <span class="link-unavailable">简语言 <small>暂不可用</small></span>
+            <a href="https://bbs.ijingyi.com/" target="_blank" rel="noopener noreferrer">精易论坛<svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg></a>
+          </div>
+        </details>
+        <a href="mailto:team@ycide.dev" title="team@ycide.dev">联系我们</a>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js?v=20261109"></script>
-  <script src="releases.js?v=20261109"></script>
+  <!-- 所有入口共享同一份下载选项。只有发布了完整包的来源才提供链接。 -->
+  <div id="downloadMenu" class="download-menu" role="group" aria-label="选择下载来源和系统" hidden>
+    <div class="download-platform">
+      <svg class="icon i-win" aria-hidden="true"><use href="assets/home/icons.svg#win"/></svg>Windows
+      <span id="downloadVersion"></span>
+    </div>
+    <a class="download-source" id="githubDownload" href="https://github.com/chungbinb/ycIDE-electron/releases">
+      <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#github"/></svg>
+      <span><strong id="githubLabel">查看 GitHub 发布页</strong><small id="packageSize" hidden></small></span>
+      <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#down"/></svg>
+    </a>
+    <button type="button" class="download-source" id="domesticDownload" disabled>
+      <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#server"/></svg>
+      国内更新服务器<small>待就绪</small>
+    </button>
+    <a class="download-source" id="forumDownload" hidden href="https://bbs.ycide.dev/forum.php?mod=forumdisplay&amp;fid=7" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#chat"/></svg>
+      <span><strong>前往论坛查找</strong><small>网盘地址以版本发布帖为准</small></span>
+      <svg class="icon i-ext" aria-hidden="true"><use href="assets/home/icons.svg#ext"/></svg>
+    </a>
+    <div class="download-systems">
+      <button type="button" disabled><svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#terminal"/></svg>Linux<small>暂未开放</small></button>
+      <button type="button" disabled><svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#apple"/></svg>macOS<small>暂未开放</small></button>
+    </div>
+    <a id="downloadHistory" href="#changelog">查看历史版本<svg class="icon i-arrow" aria-hidden="true"><use href="assets/home/icons.svg#arrow"/></svg></a>
+  </div>
+
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-bar">
+      <h2 id="viewerTitle">界面预览</h2>
+      <button class="icon-button" type="button" id="previousImage" aria-label="上一张" title="上一张"><svg class="icon i-left" aria-hidden="true"><use href="assets/home/icons.svg#left"/></svg></button>
+      <button class="icon-button" type="button" id="nextImage" aria-label="下一张" title="下一张"><svg class="icon i-chevron" aria-hidden="true"><use href="assets/home/icons.svg#chevron"/></svg></button>
+      <button class="icon-button" type="button" id="zoomImage" aria-label="放大" aria-pressed="false" title="放大"><svg class="icon i-zoomin" aria-hidden="true"><use href="assets/home/icons.svg#zoomin"/></svg><svg class="icon i-zoomout" aria-hidden="true"><use href="assets/home/icons.svg#zoomout"/></svg></button>
+      <button class="icon-button" type="button" id="closeViewer" aria-label="关闭预览" title="关闭预览" autofocus><svg class="icon i-close" aria-hidden="true"><use href="assets/home/icons.svg#close"/></svg></button>
+    </div>
+    <div class="viewer-body" tabindex="0" role="region" aria-label="界面大图"><img id="viewerImage" src="assets/home/code-light.webp" loading="lazy" alt="" /></div>
+  </dialog>
 </body>
 </html>

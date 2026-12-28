@@ -4,12 +4,20 @@
   const REPO = "chungbinb/ycIDE-electron";
   const LOCAL_URL = "data/releases.json";
   const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
-  const SHOW_COUNT = 6;
+  const SHOW_COUNT = 3;
+  const RELEASES_URL = `https://github.com/${REPO}/releases`;
 
   const listEl = document.getElementById("changelogList");
-  const noteEl = document.getElementById("versionNote");
-  const downloadBtn = document.getElementById("downloadBtn");
   if (!listEl) return;
+  const versionEl = document.getElementById("versionNumber");
+  const channelEl = document.getElementById("versionChannel");
+  const downloadMenu = document.getElementById("downloadMenu");
+  const githubDownload = document.getElementById("githubDownload");
+  const forumDownload = document.getElementById("forumDownload");
+  const domesticDownload = document.getElementById("domesticDownload");
+  const otherSystems = downloadMenu.querySelector(".download-systems");
+  const historyLink = document.getElementById("downloadHistory");
+  const packageSize = document.getElementById("packageSize");
 
   const escapeHtml = (s) =>
     s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -119,48 +127,160 @@
 
   const formatSize = (bytes) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`);
 
-  const mainAsset = (release) =>
-    release.assets.find((a) => /\.(exe|7z|zip|msi)$/i.test(a.name)) || release.assets[0];
+  // 版本可能只有清单或更新程序，不能把它们当成 Windows 完整包。
+  const mainAsset = (release) => {
+    const packages = (release.assets || []).filter((asset) =>
+      asset.url?.startsWith(`${RELEASES_URL}/download/`) &&
+      /\.(exe|7z|zip|msi)$/i.test(asset.name) &&
+      !/updater|linux|mac|darwin|osx|android|symbols|\.blockmap/i.test(asset.name)
+    );
+    return packages.find((asset) => /(?:^|[-_.])win(?:dows)?(?:[-_.]|\d)/i.test(asset.name)) ||
+      packages.find((asset) => /^ycide.*\.(exe|msi)$/i.test(asset.name));
+  };
 
-  const renderRelease = (r, open) => {
+  const releaseUrl = (release) =>
+    release.url?.startsWith(`${RELEASES_URL}/tag/`) ? release.url : RELEASES_URL;
+
+  // 首页只展示正文的首句。展开后仍保留 Markdown 详情、包大小和下载地址。
+  const summaryOf = (body, release) => {
+    const first = body.split("\n").map((line) => line.trim())
+      .find((line) => line && !/^(?:#|>|---)/.test(line));
+    if (!first) return release.prerelease ? "开发测试版" : "正式版";
+    return first.replace(/^[-*+]\s+/, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[`*]/g, "")
+      .split(/[。！？]/)[0];
+  };
+
+  const renderRelease = (r, index) => {
     const asset = mainAsset(r);
-    const badge = r.prerelease ? '<span class="release-badge is-pre">测试版</span>' : '<span class="release-badge">正式版</span>';
-    const download = asset
-      ? `<a class="release-download" href="${escapeHtml(asset.url)}" rel="noopener noreferrer">下载 ${escapeHtml(asset.name)}<span>${formatSize(asset.size)}</span></a>`
-      : "";
-    return `<details class="release-card"${open ? " open" : ""}>
+    const body = cleanBody(r.body || "");
+    const size = asset ? `<span>${formatSize(asset.size)}</span>` : "";
+    return `<details class="release-card">
       <summary>
-        <span class="release-title"><strong>${escapeHtml(r.version)}</strong>${badge}</span>
+        <strong>${escapeHtml(r.version)}</strong>
+        <span class="release-summary">${escapeHtml(summaryOf(body, r))}</span>
         <time datetime="${escapeHtml(r.publishedAt || r.date)}">${escapeHtml(r.date)}</time>
       </summary>
       <div class="release-body">
-        ${renderMarkdown(cleanBody(r.body)) || "<p>暂无更新说明。</p>"}
+        ${renderMarkdown(body) || "<p>暂无更新说明。</p>"}
         <div class="release-actions">
-          ${download}
-          <a class="release-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">在 GitHub 查看</a>
+          <button type="button" class="release-download" data-download="${index}" aria-controls="downloadMenu" aria-expanded="false">下载 ${escapeHtml(r.version)}${size}</button>
+          <a class="release-link" href="${escapeHtml(releaseUrl(r))}" target="_blank" rel="noopener noreferrer">在 GitHub 查看</a>
         </div>
       </div>
     </details>`;
   };
 
-  let currentTag = null;
+  let releases = [];
+  let trigger;
 
-  const render = (releases) => {
-    if (!releases.length) return;
-    currentTag = releases[0].tag;
-    const latest = releases[0];
-    const asset = mainAsset(latest);
-
-    if (noteEl) {
-      noteEl.innerHTML = `${latest.prerelease ? "开发测试版" : "正式版"} ${escapeHtml(latest.version)}（${escapeHtml(latest.date)}） · <a href="#changelog">查看更新说明</a>`;
-    }
-    if (downloadBtn && asset) {
-      downloadBtn.href = asset.url;
-      downloadBtn.removeAttribute("target");
-      downloadBtn.textContent = `下载 ${latest.version}`;
-    }
-    listEl.innerHTML = releases.slice(0, SHOW_COUNT).map((r, i) => renderRelease(r, i === 0)).join("");
+  const closeDownload = (restoreFocus = false) => {
+    if (!trigger) return;
+    trigger.setAttribute("aria-expanded", "false");
+    downloadMenu.hidden = true;
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+    trigger = null;
   };
+
+  // 优先在按钮下方展开。靠近视口底部时改为向上展开，窄屏上保留两侧间距。
+  const placeDownload = () => {
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const inHeader = trigger.classList.contains("nav-download");
+    const top = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    if (!rect.width || rect.top >= innerHeight || (!inHeader && rect.bottom <= top)) {
+      closeDownload();
+      return;
+    }
+    const gap = 9;
+    const below = innerHeight - rect.bottom - gap - 12;
+    const above = rect.top - gap - top - 6;
+    const upwards = below < downloadMenu.scrollHeight + 2 && above > below;
+    const width = downloadMenu.offsetWidth;
+    const left = inHeader ? rect.right - width : rect.left + (rect.width - width) / 2;
+    downloadMenu.style.maxHeight = `${Math.max(above, below)}px`;
+    downloadMenu.style.left = `${Math.max(12, Math.min(left, document.documentElement.clientWidth - width - 12))}px`;
+    downloadMenu.style.top = `${upwards ? rect.top - gap - downloadMenu.offsetHeight : rect.bottom + gap}px`;
+  };
+
+  const updateDownload = () => {
+    // 导航和首屏使用最新版本，更新日志使用所选的历史版本。
+    const index = Number(trigger.dataset.download || 0);
+    const release = releases[index];
+    const asset = release && mainAsset(release);
+    // 国内更新服务器只保留最新版完整包。历史版本的网盘地址由论坛发布帖维护。
+    domesticDownload.hidden = index !== 0;
+    otherSystems.hidden = index !== 0;
+    forumDownload.hidden = index === 0;
+    historyLink.hidden = listEl.contains(trigger);
+    document.getElementById("downloadVersion").textContent = release?.version || "";
+    githubDownload.href = asset?.url || (release ? releaseUrl(release) : RELEASES_URL);
+    document.getElementById("githubLabel").textContent = asset ? "从 GitHub 下载" : "查看 GitHub 发布页";
+    packageSize.hidden = !asset;
+    if (asset) {
+      const type = asset.name.split(".").pop().toLowerCase();
+      packageSize.textContent = `.${type} · ${formatSize(asset.size)}`;
+    }
+    placeDownload();
+  };
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-download]");
+    if (!button) {
+      if (downloadMenu.contains(event.target) && event.target.closest("a")) closeDownload(true);
+      else if (!downloadMenu.contains(event.target)) closeDownload();
+      return;
+    }
+    if (button === trigger) return closeDownload(true);
+    closeDownload();
+    trigger = button;
+    // 插在按钮之后，让 Tab 键按页面顺序进入、离开下载列表。
+    trigger.after(downloadMenu);
+    trigger.setAttribute("aria-expanded", "true");
+    downloadMenu.hidden = false;
+    downloadMenu.scrollTop = 0;
+    updateDownload();
+    if (event.detail === 0) githubDownload.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDownload(true);
+    if (event.key === "ArrowDown" && event.target.matches("[data-download]")) {
+      event.preventDefault();
+      if (event.target === trigger) githubDownload.focus();
+      else event.target.click();
+    } else if (trigger && downloadMenu.contains(event.target) && ["ArrowUp", "ArrowDown"].includes(event.key)) {
+      event.preventDefault();
+      const links = [trigger, ...downloadMenu.querySelectorAll("a:not([hidden])")];
+      const offset = event.key === "ArrowDown" ? 1 : -1;
+      links[links.indexOf(event.target) + offset]?.focus();
+    }
+  });
+  document.addEventListener("focusin", (event) => {
+    if (trigger && event.target !== trigger && !downloadMenu.contains(event.target)) closeDownload();
+  });
+  window.addEventListener("resize", placeDownload);
+  window.addEventListener("scroll", placeDownload, { passive: true });
+
+  const render = (list) => {
+    if (!list.length) return;
+    if (trigger && listEl.contains(trigger)) closeDownload();
+    if (listEl.contains(downloadMenu)) document.body.append(downloadMenu);
+    releases = list.slice(0, SHOW_COUNT);
+    const latest = releases[0];
+    listEl.innerHTML = releases.map(renderRelease).join("");
+    // 在线编辑器的「下载桌面版」直接链接到 /#changelog。
+    if (location.hash === "#changelog") listEl.querySelector("details").open = true;
+    versionEl.textContent = latest.version;
+    channelEl.hidden = false;
+    channelEl.textContent = latest.prerelease ? "开发测试版" : "正式版";
+    if (trigger) updateDownload();
+  };
+
+  document.getElementById("versionNote").addEventListener("click", () => {
+    const first = listEl.querySelector("details");
+    if (first) first.open = true;
+  });
 
   const fetchJson = async (url, timeoutMs) => {
     const ctrl = new AbortController();
@@ -175,22 +295,23 @@
   };
 
   (async () => {
-    let hasLocal = false;
     try {
       const data = await fetchJson(LOCAL_URL, 8000);
-      if (data.releases?.length) {
-        render(data.releases);
-        hasLocal = true;
-      }
+      if (data.releases?.length) render(data.releases);
     } catch {}
 
     // 再向 GitHub 确认一次是否有更新的版本（国内网络可能较慢，失败则保持本地数据）
     try {
       const live = fromApi(await fetchJson(API_URL, 6000));
-      if (live.length && live[0].tag !== currentTag) render(live);
+      const currentRelease = releases[0];
+      if (live.length && (!currentRelease ||
+          Date.parse(live[0].publishedAt) > Date.parse(currentRelease.publishedAt) ||
+          (live[0].tag === currentRelease.tag && !mainAsset(currentRelease) && mainAsset(live[0])))) {
+        render(live);
+      }
     } catch {
-      if (!hasLocal) {
-        listEl.innerHTML = `<p class="changelog-empty">暂时无法获取版本信息，请前往 <a href="https://github.com/${REPO}/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 查看。</p>`;
+      if (!releases.length) {
+        listEl.innerHTML = `<p class="changelog-empty">暂时无法获取版本信息，请前往 <a href="${RELEASES_URL}" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 查看。</p>`;
       }
     }
   })();

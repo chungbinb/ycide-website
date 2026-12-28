@@ -3,6 +3,28 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.69",
+      "name": "开发测试包 · v0.0.5-beta.69 · 4db9241",
+      "version": "v0.0.5-beta.69",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T05:57:29Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.69",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.69(2026-12-28)\n\n- 新增 Windows 本地一键打包、增量上传和在线校验，停用 Gitee 增量流水线，保留 GitHub 完整包发布。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 194,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.69/windows-package.json"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.69.7z",
+          "size": 236006612,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.69/ycIDE-win-unpacked-v0.0.5-beta.69.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.68",
       "name": "开发测试包 · v0.0.5-beta.68 · 56ead85",
       "version": "v0.0.5-beta.68",
@@ -332,23 +354,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.50.7z",
           "size": 218231613,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.50/ycIDE-win-unpacked-v0.0.5-beta.50.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.49",
-      "name": "开发测试包 · v0.0.5-beta.49 · 8763cb0",
-      "version": "v0.0.5-beta.49",
-      "date": "2026-12-22",
-      "publishedAt": "2026-12-22T00:37:52Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.49",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.49(2026-12-22)\n\n---\n\n### 易语言源码导入与编辑器\n\n- 修正部分核心库命令、成员名称和多行注释的还原，改善长行横向滚动与编辑器诊断。\n\n### Windows 核心库与自研编译器\n\n- 接入 154 条核心库命令，涵盖数据源、表格、打印、网络、串口、数据库及窗口操作。部分数据库命令依赖本机 krnln.fne 5.7#64。\n- 自研 x64 编译器支持按需导入 DLL 命令，扩展结构、数组、通用型参数和窗口控件传参。\n- 已验证精易模块部分文件处理子程序。复杂嵌套结构数组仍有限制，精易模块尚不能整包编译运行。实体打印机和串口未实测。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.49.7z",
-          "size": 218199669,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.49/ycIDE-win-unpacked-v0.0.5-beta.49.7z"
         }
       ]
     }

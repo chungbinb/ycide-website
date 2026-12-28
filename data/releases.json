@@ -3,6 +3,50 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.68",
+      "name": "开发测试包 · v0.0.5-beta.68 · 56ead85",
+      "version": "v0.0.5-beta.68",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T04:50:22Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.68",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.68(2026-12-28)\n\n- Gitee Go 增量流水线引用发布凭据，分开使用测试版与正式版签名密钥。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 194,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.68/windows-package.json"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.68.7z",
+          "size": 236006045,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.68/ycIDE-win-unpacked-v0.0.5-beta.68.7z"
+        }
+      ]
+    },
+    {
+      "tag": "dev-v0.0.5-beta.67",
+      "name": "开发测试包 · v0.0.5-beta.67 · 9e05f0a",
+      "version": "v0.0.5-beta.67",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T04:38:15Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.67",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.67(2026-12-28)\n\n- GitHub Release 保留完整包和校验信息，增量发布迁移到 Gitee Go。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 194,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.67/windows-package.json"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.67.7z",
+          "size": 236006374,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.67/ycIDE-win-unpacked-v0.0.5-beta.67.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.66",
       "name": "开发测试包 · v0.0.5-beta.66 · a4a7f62",
       "version": "v0.0.5-beta.66",
@@ -305,40 +349,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.49.7z",
           "size": 218199669,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.49/ycIDE-win-unpacked-v0.0.5-beta.49.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.48",
-      "name": "开发测试包 · v0.0.5-beta.48 · ed54daf",
-      "version": "v0.0.5-beta.48",
-      "date": "2026-12-21",
-      "publishedAt": "2026-12-21T13:30:43Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.48",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.48(2026-12-21)\n\n---\n\n### 模块引用表\n\n- 新增可停用的模块引用表插件。在工程树的资源下方，双击添加 .ec、.e 或 .ycm 文件，右键管理引用。停用后保留工程引用。\n- 双击已引用的模块可在独立窗口浏览公开声明。支持分类图标、按类查看方法、表格高亮和搜索。\n- 自研 Windows x64 编译器支持按需编译模块命令和限定名调用，ycc0 新增 pack-module 和 check-module。精易模块 v10.3.5 当前验证了 6 个命令，其余接口仅供浏览。\n\n### 编辑器诊断\n\n- 修复变量与命令同名时的误报。按语法区分读写、调用和成员访问，按作用域查找变量，保留重复声明和错误参数提示。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.48.7z",
-          "size": 217907485,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.48/ycIDE-win-unpacked-v0.0.5-beta.48.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.47",
-      "name": "开发测试包 · v0.0.5-beta.47 · 2278b5f",
-      "version": "v0.0.5-beta.47",
-      "date": "2026-12-21",
-      "publishedAt": "2026-12-21T11:38:45Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.47",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.47(2026-12-21)\n\n---\n\n### 第三方支持库 SDK v1\n\n- 自研 Windows x64 编译器支持按 ABI v1 接入第三方命令、对象、常量和窗口控件。提供 C++ 示例、打包脚本和 ycc0 独立验包命令。\n- 安装、启动扫描、手动加载和编译时校验清单、DLL 架构、导出函数及文件哈希。校验失败会阻止使用并显示原因。\n- 旧版第三方支持库需要按新协议重新打包。当前第三方控件事件支持“被单击”。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.47.7z",
-          "size": 217896569,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.47/ycIDE-win-unpacked-v0.0.5-beta.47.7z"
         }
       ]
     }

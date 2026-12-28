@@ -143,11 +143,21 @@
   const releaseUrl = (release) =>
     release.url?.startsWith(`${RELEASES_URL}/tag/`) ? release.url : RELEASES_URL;
 
+  // 0.1.0 起内测和正式版均为三段数字，结合 GitHub 的预发布标记和标签识别。
+  const releaseChannel = (release) => {
+    if (/^v\d+\.\d+\.\d+-beta\.\d+$/.test(release.version)) return release.prerelease ? "beta" : null;
+    if (!/^v\d+\.\d+\.\d+$/.test(release.version)) return null;
+    if (!release.prerelease) return "stable";
+    return release.tag === "dev-" + release.version ? "internal" : null;
+  };
+  const channelLabel = (release) =>
+    ({ internal: "内测版", beta: "开发测试版", stable: "正式版" })[releaseChannel(release)] || "预发布版";
+
   // 首页只展示正文的首句。展开后仍保留 Markdown 详情、包大小和下载地址。
   const summaryOf = (body, release) => {
     const first = body.split("\n").map((line) => line.trim())
       .find((line) => line && !/^(?:#|>|---)/.test(line));
-    if (!first) return release.prerelease ? "开发测试版" : "正式版";
+    if (!first) return channelLabel(release);
     return first.replace(/^[-*+]\s+/, "")
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/[`*]/g, "")
@@ -215,10 +225,9 @@
     domesticDownload.removeAttribute("href");
     domesticPending.hidden = index !== 0;
     if (index !== 0 || !release) return;
-    const match = /^v(\d+\.\d+\.\d+(-beta\.\d+)?)$/.exec(release.version);
-    if (!match || release.prerelease !== Boolean(match[2])) return;
-    const version = match[1];
-    const channel = release.prerelease ? "beta" : "stable";
+    const channel = releaseChannel(release);
+    if (!channel) return;
+    const version = release.version.slice(1);
     const base = `https://update.ycide.dev:65510/downloads/${channel}`;
     const probe = (ext) => {
       const image = new Image();
@@ -309,7 +318,7 @@
     if (location.hash === "#changelog") listEl.querySelector("details").open = true;
     versionEl.textContent = latest.version;
     channelEl.hidden = false;
-    channelEl.textContent = latest.prerelease ? "开发测试版" : "正式版";
+    channelEl.textContent = channelLabel(latest);
     if (trigger) updateDownload();
   };
 

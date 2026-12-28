@@ -21,7 +21,7 @@
   </script>
   <link rel="stylesheet" href="styles.css?v=20261229" />
   <script src="script.js?v=20261229" defer></script>
-  <script src="releases.js?v=20261229" defer></script>
+  <script src="releases.js?v=20261229-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#home">跳到主要内容</a>
@@ -244,7 +244,12 @@
       <span><strong id="githubLabel">查看 GitHub 发布页</strong><small id="packageSize" hidden></small></span>
       <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#down"/></svg>
     </a>
-    <button type="button" class="download-source" id="domesticDownload" disabled>
+    <a class="download-source" id="domesticDownload" hidden>
+      <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#server"/></svg>
+      <span><strong>国内更新服务器</strong><small id="domesticFormat"></small></span>
+      <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#down"/></svg>
+    </a>
+    <button type="button" class="download-source" id="domesticPending" disabled>
       <svg class="icon" aria-hidden="true"><use href="assets/home/icons.svg#server"/></svg>
       国内更新服务器<small>待就绪</small>
     </button>

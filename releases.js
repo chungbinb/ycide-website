@@ -15,6 +15,8 @@
   const githubDownload = document.getElementById("githubDownload");
   const forumDownload = document.getElementById("forumDownload");
   const domesticDownload = document.getElementById("domesticDownload");
+  const domesticPending = document.getElementById("domesticPending");
+  const domesticFormat = document.getElementById("domesticFormat");
   const otherSystems = downloadMenu.querySelector(".download-systems");
   const historyLink = document.getElementById("downloadHistory");
   const packageSize = document.getElementById("packageSize");
@@ -174,10 +176,12 @@
 
   let releases = [];
   let trigger;
+  let domesticProbe;
 
   const closeDownload = (restoreFocus = false) => {
     if (!trigger) return;
     trigger.setAttribute("aria-expanded", "false");
+    domesticProbe = null;
     downloadMenu.hidden = true;
     if (restoreFocus) trigger.focus({ preventScroll: true });
     trigger = null;
@@ -204,13 +208,45 @@
     downloadMenu.style.top = `${upwards ? rect.top - gap - downloadMenu.offsetHeight : rect.bottom + gap}px`;
   };
 
+  // 服务器校验完整包后才发布对应版本的图片。只在打开最新版菜单时检查，无需跨域读取清单。
+  const updateDomestic = (index, release) => {
+    domesticProbe = null;
+    domesticDownload.hidden = true;
+    domesticDownload.removeAttribute("href");
+    domesticPending.hidden = index !== 0;
+    if (index !== 0 || !release) return;
+    const match = /^v(\d+\.\d+\.\d+(-beta\.\d+)?)$/.exec(release.version);
+    if (!match || release.prerelease !== Boolean(match[2])) return;
+    const version = match[1];
+    const channel = release.prerelease ? "beta" : "stable";
+    const base = `https://update.ycide.dev:65510/downloads/${channel}`;
+    const probe = (ext) => {
+      const image = new Image();
+      domesticProbe = image;
+      image.onload = () => {
+        // 期间可能已经关闭菜单、切换到历史版本，或从 GitHub 读到了新版本。
+        if (image !== domesticProbe) return;
+        domesticDownload.href = `${base}/ycIDE-win-x64-latest.${ext}?v=${version}`;
+        domesticFormat.textContent = `Windows x64 · .${ext}`;
+        domesticPending.hidden = true;
+        domesticDownload.hidden = false;
+        placeDownload();
+      };
+      image.onerror = () => {
+        if (image === domesticProbe && ext === "7z") probe("zip");
+      };
+      image.src = `${base}/ready-${version}.${ext}.png?check=${Math.random()}`;
+    };
+    probe("7z");
+  };
+
   const updateDownload = () => {
     // 导航和首屏使用最新版本，更新日志使用所选的历史版本。
     const index = Number(trigger.dataset.download || 0);
     const release = releases[index];
     const asset = release && mainAsset(release);
     // 国内更新服务器只保留最新版完整包。历史版本的网盘地址由论坛发布帖维护。
-    domesticDownload.hidden = index !== 0;
+    updateDomestic(index, release);
     otherSystems.hidden = index !== 0;
     forumDownload.hidden = index === 0;
     historyLink.hidden = listEl.contains(trigger);

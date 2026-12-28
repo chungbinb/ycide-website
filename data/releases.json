@@ -3,6 +3,28 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.74",
+      "name": "开发测试包 · v0.0.5-beta.74 · 72ec797",
+      "version": "v0.0.5-beta.74",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T11:52:19Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.74",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.74(2026-12-28)\n\n- 网络通讯支持库二增加 5 个离线报头构造命令。TCP 报头保留调用方提供的校验和，ICMP 支持类型 0。\n- 应用接口支持库补充系统和网络命令。历史记录只处理当前用户的指定列表值（0、5、6、7、8），其他类型返回假。程序提权仍为仅接口。\n- 数值计算支持库增加大数导出和整数次幂，修复多叉树深度计算。\n- 改进精易模块字节集参考参数、结构体和导出库兼容性，修复 x86 空文本转换及 EUI 跨库重复链接。\n- 重建 x86 和 x64 运行库及静态归档，保留旧命令编号。感谢 sunganggang123 提交 PR #82–#85。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 194,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.74/windows-package.json"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.74.7z",
+          "size": 236529940,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.74/ycIDE-win-unpacked-v0.0.5-beta.74.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.73",
       "name": "开发测试包 · v0.0.5-beta.73 · 9ed7187",
       "version": "v0.0.5-beta.73",
@@ -352,23 +374,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.54.7z",
           "size": 221445742,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.54/ycIDE-win-unpacked-v0.0.5-beta.54.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.53",
-      "name": "开发测试包 · v0.0.5-beta.53 · 25da646",
-      "version": "v0.0.5-beta.53",
-      "date": "2026-12-23",
-      "publishedAt": "2026-12-23T00:03:26Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.53",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.53(2026-12-23)\n\n---\n\n### 易语言源码导入与自研编译器\n\n- 改进旧版工程的语句、跨窗口调用和易包方法解析，支持按映射加载配套模块源码、模板和 .e8 工程配置。\n- 扩展结构数组、类方法、变量交换、引用参数及窗口消息回调的 x64 编译支持。\n- 改进表格、画板、树型框、数据库和脚本等支持库的运行时实现。\n\n### 样例验证\n\n- 使用配套源码和工程配置时，516 个易语言自带样例中有 419 个生成了 x64 可执行文件，比上一版增加 64 个。仍有 97 个未通过编译，运行验证覆盖部分样例。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.53.7z",
-          "size": 218410025,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.53/ycIDE-win-unpacked-v0.0.5-beta.53.7z"
         }
       ]
     }

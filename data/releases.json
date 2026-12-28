@@ -3,6 +3,28 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.0.5-beta.71",
+      "name": "开发测试包 · v0.0.5-beta.71 · 95f2efe",
+      "version": "v0.0.5-beta.71",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T08:32:48Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.71",
+      "body": "## ycIDE - 开发测试版 v0.0.5-beta.71(2026-12-28)\n\n- 主活动栏新增支持库管理入口，可在侧栏搜索、筛选、安装并勾选支持库，点击列表项在编辑器中查看详情。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 194,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.71/windows-package.json"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.0.5-beta.71.7z",
+          "size": 236011104,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.71/ycIDE-win-unpacked-v0.0.5-beta.71.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.0.5-beta.69",
       "name": "开发测试包 · v0.0.5-beta.69 · 4db9241",
       "version": "v0.0.5-beta.69",
@@ -337,23 +359,6 @@
           "name": "ycIDE-win-unpacked-v0.0.5-beta.51.7z",
           "size": 218284415,
           "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.51/ycIDE-win-unpacked-v0.0.5-beta.51.7z"
-        }
-      ]
-    },
-    {
-      "tag": "dev-v0.0.5-beta.50",
-      "name": "开发测试包 · v0.0.5-beta.50 · 3ef4d58",
-      "version": "v0.0.5-beta.50",
-      "date": "2026-12-22",
-      "publishedAt": "2026-12-22T03:58:27Z",
-      "prerelease": true,
-      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.0.5-beta.50",
-      "body": "## ycIDE - 开发测试版 v0.0.5-beta.50(2026-12-22)\n\n---\n\n### 易语言源码导入\n\n- 导入 .e 工程时生成窗口文件，恢复控件布局、标题、列表项目和部分支持库命令及成员名称。\n- 修复自定义字体导致的控件文本错位，以及窗口数据影响后续常量读取的问题。\n\n### 自研编译器\n\n- 支持时钟周期事件、组合框选择、编辑框追加文本和更多列表操作，改进数值转换和判断分支解析。\n- 优化超级列表框插入行和修改单元格的性能，避免反复重建整张表。\n- 新增自带示例批量编译检查。本轮测试的 516 个工程中有 73 个生成了 x64 EXE，多窗口等功能仍待完善。\n\n> 这是自动构建的开发测试包，不包含 compiler/ 工具链。",
-      "assets": [
-        {
-          "name": "ycIDE-win-unpacked-v0.0.5-beta.50.7z",
-          "size": 218231613,
-          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.0.5-beta.50/ycIDE-win-unpacked-v0.0.5-beta.50.7z"
         }
       ]
     }

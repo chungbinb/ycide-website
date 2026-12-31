@@ -3,6 +3,33 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.1.7",
+      "name": "内测版 · v0.1.7 · b29dab8",
+      "version": "v0.1.7",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T14:26:57Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.1.7",
+      "body": "## ycIDE - 内测版 v0.1.7(2026-12-31)\n\n- **真实内存地址** 版本 2 和版本 3 统一使用真实地址，移除模拟句柄。原生和 C++ 转译编译器统一了数值、UTF-8 文本、字节集的取址和读写规则。\n- **数组与结构** 支持多维数组、含托管成员的结构、动态数组成员和参考成员取址，修复部分复制和传参后地址失效的问题。\n- **对象与变体** 支持通过 Windows VARIANT 地址与 DLL 交换数据，修正转译后端整数常量传入变体时的类型差异。\n- **yc 模块** C++ 转译后端可引用 .ycm 和 .yec。新增模块内存 ABI 检查，兼容旧版无标记中间表示。\n\n升级提示：x64 下版本 2 请用长整数型接收地址，版本 3 推荐使用指针型。请重新编译依赖旧内存布局的工程和模块，配套更新运行库。数组扩容、文本或字节集重新赋值后请重新取址。请勿释放借用地址。\n\n> Windows 内测版不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 186,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.7/windows-package.json"
+        },
+        {
+          "name": "ycIDE-MCP-Windows.zip",
+          "size": 23524271,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.7/ycIDE-MCP-Windows.zip"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.1.7.7z",
+          "size": 236887172,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.7/ycIDE-win-unpacked-v0.1.7.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.1.6",
       "name": "内测版 · v0.1.6 · f5e426c",
       "version": "v0.1.6",

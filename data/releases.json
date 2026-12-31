@@ -3,6 +3,33 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.1.5",
+      "name": "内测版 · v0.1.5 · 74cea1b",
+      "version": "v0.1.5",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T06:48:37Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.1.5",
+      "body": "## ycIDE - 内测版 v0.1.5(2026-12-31)\n\n- **独立 MCP 服务** 新增 Windows x64 便携包。安装 Node.js 22 或更高版本后，可通过 Codex 等客户端建项目、设计窗口、写代码、检查错误并静态编译 x86 或 x64 程序，全程无需启动 IDE。\n- **MCP 工程工具** 增加支持库查询、控件属性读写、带参数事件、工程资源读取和诊断。提供六个提示词模板，兼容的客户端可订阅进度、查询或取消后台任务。独立版按工作区授权，IDE 内可分别管理工程编辑和编译授权。\n- **窗口组件** 修复进度条缺少鼠标事件的问题，补充核心支持库组件属性和事件，完善表格、数据源、端口等组件的设计和运行支持。\n- **编辑体验** 减少文件内容未变化时反复出现的外部修改提示，保留真实冲突时的选择。改进编辑器流程线显示。\n\n独立服务请下载发布附件 ycIDE-MCP-Windows.zip，按包内 README 配置。当前只提供本机连接。\n\n> Windows 内测版不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 186,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.5/windows-package.json"
+        },
+        {
+          "name": "ycIDE-MCP-Windows.zip",
+          "size": 23498580,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.5/ycIDE-MCP-Windows.zip"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.1.5.7z",
+          "size": 236832901,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.5/ycIDE-win-unpacked-v0.1.5.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.1.4",
       "name": "内测版 · v0.1.4 · 2d2162e",
       "version": "v0.1.4",

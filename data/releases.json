@@ -3,6 +3,33 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.1.6",
+      "name": "内测版 · v0.1.6 · f5e426c",
+      "version": "v0.1.6",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T09:27:51Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.1.6",
+      "body": "## ycIDE - 内测版 v0.1.6(2026-12-31)\n\n- **易承语言版本 3** 支持按文件启用，保留版本 2 默认行为。新增指针型、条件编译及 9 个计时、处理器和内存布局相关命令。\n- **置入代码** 版本 2 和 3 均支持在字节集开头标注 [x86] 或 [x64]。省略标识按 x86 处理。目标不匹配时提示错误。编译器只检查语法和架构，机器码正确性由作者负责。\n- **yc 模块工程** 新建项目可选 yc 模块，支持模块测试、接口浏览、依赖引用和分发。可导出 .ycm 源码模块或 .yec 编译模块，IDE、ycc0 和 MCP 均支持生成分发包。\n- **编辑器** 修复代码缩略预览区按住鼠标左键无法上下拖动的问题。\n\n新版 .yec 使用 YEC4，可读取 YEC1 至 YEC3。使用新模块前请先升级 IDE。编译模块仍可被逆向分析，请勿在其中存放密钥。\n\n> Windows 内测版不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 186,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.6/windows-package.json"
+        },
+        {
+          "name": "ycIDE-MCP-Windows.zip",
+          "size": 23516678,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.6/ycIDE-MCP-Windows.zip"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.1.6.7z",
+          "size": 236849668,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.6/ycIDE-win-unpacked-v0.1.6.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.1.5",
       "name": "内测版 · v0.1.5 · 74cea1b",
       "version": "v0.1.5",

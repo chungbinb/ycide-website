@@ -3,6 +3,33 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.1.8",
+      "name": "内测版 · v0.1.8 · 13c29aa",
+      "version": "v0.1.8",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T16:40:44Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.1.8",
+      "body": "## ycIDE - 内测版 v0.1.8(2027-01-01)\n\n- **工程导入** 导入 .e 文件时，正确识别带完整方法体的被引用模块类，避免它们重复出现在工程的程序集列表中。\n- **大文件定位** 点击报错信息时减少重复滚动和闪屏，让目标代码行保持可见。\n- **画板** Windows x86 和 x64 原生运行库新增取设备句柄、画点、画弧线、画弦、画饼、画渐变矩形、画多边形和单位转换。\n- **原生 SDK** DLL 支持库可读取、回写和返回长整数、双精度小数及日期时间数组。源码库支持这三种数组参数。修复部分中文路径下复制文件崩溃的问题。\n- **自研编译器** 静态局部多维数组、自定义类型及其数组、支持库对象数组可跨调用保留数据。修复窄整数赋值和对象数组方法调用的下标问题。\n\n感谢 [@sunganggang123](https://github.com/sunganggang123) 提交 #97、#99，修复模块导入和大文件定位问题。感谢 [@452639766-cxl](https://github.com/452639766-cxl) 提交 #98、#100、#101，补齐画板命令，完善原生 SDK 与编译器兼容性。\n\n> Windows 内测版不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 186,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.8/windows-package.json"
+        },
+        {
+          "name": "ycIDE-MCP-Windows.zip",
+          "size": 23530326,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.8/ycIDE-MCP-Windows.zip"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.1.8.7z",
+          "size": 236877101,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.8/ycIDE-win-unpacked-v0.1.8.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.1.7",
       "name": "内测版 · v0.1.7 · b29dab8",
       "version": "v0.1.7",

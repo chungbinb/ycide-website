@@ -6,6 +6,7 @@
   const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
   const SHOW_COUNT = 3;
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
+  const { compare, newestFirst, fromGitHub, releaseChannel, desktopAsset } = ycideReleaseData;
 
   const listEl = document.getElementById("changelogList");
   if (!listEl) return;
@@ -107,49 +108,13 @@
   // 去掉正文开头与卡片标题重复的「## ycIDE - xxx」和分隔线
   const cleanBody = (body) => body.replace(/^\s*#{1,3}\s+ycIDE[^\n]*\n+(\s*-{3,}\s*\n+)?/, "");
 
-  const versionOf = (tag, name) => {
-    const m = `${tag} ${name || ""}`.match(/v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?/);
-    return m ? (m[0].startsWith("v") ? m[0] : `v${m[0]}`) : tag;
-  };
-
-  const fromApi = (list) =>
-    list
-      .filter((r) => !r.draft)
-      .map((r) => ({
-        tag: r.tag_name,
-        name: r.name || r.tag_name,
-        version: versionOf(r.tag_name, r.name),
-        date: (r.published_at || r.created_at || "").slice(0, 10),
-        publishedAt: r.published_at || r.created_at,
-        prerelease: r.prerelease,
-        url: r.html_url,
-        body: (r.body || "").replace(/\r\n/g, "\n").trim(),
-        assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, url: a.browser_download_url }))
-      }));
-
   const formatSize = (bytes) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`);
 
-  // 版本可能只有清单或更新程序，不能把它们当成 Windows 完整包。
-  const mainAsset = (release) => {
-    const packages = (release.assets || []).filter((asset) =>
-      asset.url?.startsWith(`${RELEASES_URL}/download/`) &&
-      /\.(exe|7z|zip|msi)$/i.test(asset.name) &&
-      !/updater|linux|mac|darwin|osx|android|symbols|\.blockmap/i.test(asset.name)
-    );
-    return packages.find((asset) => /(?:^|[-_.])win(?:dows)?(?:[-_.]|\d)/i.test(asset.name)) ||
-      packages.find((asset) => /^ycide.*\.(exe|msi)$/i.test(asset.name));
-  };
+  const mainAsset = (release) => desktopAsset(release, RELEASES_URL);
 
   const releaseUrl = (release) =>
     release.url?.startsWith(`${RELEASES_URL}/tag/`) ? release.url : RELEASES_URL;
 
-  // 0.1.0 起内测和正式版均为三段数字，结合 GitHub 的预发布标记和标签识别。
-  const releaseChannel = (release) => {
-    if (/^v\d+\.\d+\.\d+-beta\.\d+$/.test(release.version)) return release.prerelease ? "beta" : null;
-    if (!/^v\d+\.\d+\.\d+$/.test(release.version)) return null;
-    if (!release.prerelease) return "stable";
-    return release.tag === "dev-" + release.version ? "internal" : null;
-  };
   const channelLabel = (release) =>
     ({ internal: "内测版", beta: "开发测试版", stable: "正式版" })[releaseChannel(release)] || "预发布版";
 
@@ -342,15 +307,15 @@
   (async () => {
     try {
       const data = await fetchJson(LOCAL_URL, 8000);
-      if (data.releases?.length) render(data.releases);
+      if (data.releases?.length) render(newestFirst(data.releases));
     } catch {}
 
     // 再向 GitHub 确认一次是否有更新的版本（国内网络可能较慢，失败则保持本地数据）
     try {
-      const live = fromApi(await fetchJson(API_URL, 6000));
+      const live = fromGitHub(await fetchJson(API_URL, 6000));
       const currentRelease = releases[0];
       if (live.length && (!currentRelease ||
-          Date.parse(live[0].publishedAt) > Date.parse(currentRelease.publishedAt) ||
+          compare(live[0], currentRelease) < 0 ||
           (live[0].tag === currentRelease.tag && !mainAsset(currentRelease) && mainAsset(live[0])))) {
         render(live);
       }

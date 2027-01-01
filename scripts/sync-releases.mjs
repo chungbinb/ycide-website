@@ -3,6 +3,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import releaseData from "../release-data.js";
 
 const REPO = process.env.RELEASES_REPO || "chungbinb/ycIDE-electron";
 const LIMIT = Number(process.env.RELEASES_LIMIT || 20);
@@ -22,33 +23,14 @@ if (!res.ok) {
   console.error(`GitHub API 请求失败：${res.status} ${await res.text()}`);
   process.exit(1);
 }
-const list = await res.json();
-
-const versionOf = (r) => {
-  const m = `${r.tag_name} ${r.name || ""}`.match(/v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?/);
-  return m ? (m[0].startsWith("v") ? m[0] : `v${m[0]}`) : r.tag_name;
-};
-
-const releases = list
-  .filter((r) => !r.draft)
-  .map((r) => ({
-    tag: r.tag_name,
-    name: r.name || r.tag_name,
-    version: versionOf(r),
-    date: (r.published_at || r.created_at || "").slice(0, 10),
-    publishedAt: r.published_at || r.created_at,
-    prerelease: r.prerelease,
-    url: r.html_url,
-    body: (r.body || "").replace(/\r\n/g, "\n").trim(),
-    assets: r.assets.map((a) => ({ name: a.name, size: a.size, url: a.browser_download_url }))
-  }));
+const releases = releaseData.fromGitHub(await res.json());
 
 const data = { repo: REPO, releasesUrl: `https://github.com/${REPO}/releases`, releases };
 const json = `${JSON.stringify(data, null, 2)}\n`;
 
 let previous = "";
 try {
-  previous = await readFile(outFile, "utf8");
+  previous = (await readFile(outFile, "utf8")).replace(/\r\n/g, "\n");
 } catch {}
 
 if (previous === json) {

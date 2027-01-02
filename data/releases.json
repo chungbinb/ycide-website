@@ -3,6 +3,33 @@
   "releasesUrl": "https://github.com/chungbinb/ycIDE-electron/releases",
   "releases": [
     {
+      "tag": "dev-v0.1.12",
+      "name": "内测版 · v0.1.12 · fd4a580",
+      "version": "v0.1.12",
+      "date": "2027-01-02",
+      "publishedAt": "2027-01-02T12:52:04Z",
+      "prerelease": true,
+      "url": "https://github.com/chungbinb/ycIDE-electron/releases/tag/dev-v0.1.12",
+      "body": "## ycIDE - 内测版 v0.1.12(2027-01-02)\n\n- **数据类型成员跳转** 在代码中按住 Ctrl 单击成员名，或将光标放在成员名上按 F12，可跳到对应的成员声明。支持跨文件、数组元素和嵌套成员，按所属类型区分同名成员。\n- **类与定义预览** 支持 Ctrl 单击声明表格中的类名、自定义数据类型名及代码中的公开方法跳转到定义。修复已有跨文件匹配结果时，定义预览仍提示当前文件没有可解析声明的问题。\n\n> Windows 内测版不包含 compiler/ 工具链。",
+      "assets": [
+        {
+          "name": "windows-package.json",
+          "size": 187,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.12/windows-package.json"
+        },
+        {
+          "name": "ycIDE-MCP-Windows.zip",
+          "size": 23592832,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.12/ycIDE-MCP-Windows.zip"
+        },
+        {
+          "name": "ycIDE-win-unpacked-v0.1.12.7z",
+          "size": 240573586,
+          "url": "https://github.com/chungbinb/ycIDE-electron/releases/download/dev-v0.1.12/ycIDE-win-unpacked-v0.1.12.7z"
+        }
+      ]
+    },
+    {
       "tag": "dev-v0.1.11",
       "name": "内测版 · v0.1.11 · b5a34d8",
       "version": "v0.1.11",
